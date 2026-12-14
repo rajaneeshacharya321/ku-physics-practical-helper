@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143f82">
+<title>Practical 6: Wavelength of light by plane diffraction grating | KU Physics Practical Helper</title>
+<link rel="stylesheet" href="../../shared/css/styles.css">
+</head>
+<body>
+<main class="page" id="top">
+
+  <p><a href="../../index.html">&larr; All practicals</a></p>
+  <h1>Experiment No. 6: Measurement of the wavelength of light by using plane diffraction grating</h1>
+  <p class="muted">Kathmandu University &middot; UNG. Physics Practical. Text follows the lab manual (manual pages 23 to 25). All three manual pages are in. The photo in Fig. 6.1 is not included.</p>
+  <nav class="jump" aria-label="Sections of this practical">
+    <a href="#aim">Aim</a>
+    <a href="#apparatus">Apparatus</a>
+    <a href="#theory">Theory</a>
+    <a href="#procedure">Procedure</a>
+    <a href="#observations">Observations</a>
+    <a href="#table61">Table 6.1</a>
+    <a href="#result">Result</a>
+    <a href="#precautions">Precautions</a>
+    <a href="#viva">Viva-Voce</a>
+  </nav>
+
+  <section class="card" id="aim">
+    <h2>Aim</h2>
+    <p>Measurement of the wavelength of light by using plane diffraction grating.</p>
+  </section>
+
+  <section class="card" id="apparatus">
+    <h2>Apparatus required</h2>
+    <ol>
+      <li>Spectrometer</li>
+      <li>Sodium lamp</li>
+      <li>Spirit level</li>
+      <li>Diffraction grating</li>
+    </ol>
+  </section>
+
+  <section class="card" id="theory">
+    <h2>Theory</h2>
+    <p>A plane diffraction grating consists of an optically plane glass plate which is ruled a number of equidistant parallel straight lines. The lines divide the glass plate in opacities and transparencies.</p>
+    <p class="muted"><strong>Fig. 6.1</strong> Mounting of grating (photo of the spectrometer with the grating in the manual, not included here).</p>
+    <p>When a parallel beam of monochromatic light is incident normally on the grating, it suffers diffraction. The transmitted light gives rise to primary maxima in certain directions given by the relation</p>
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+      <span class="formula">(<em>a</em> + <em>b</em>) sin &theta;<sub><em>n</em></sub> = <em>n</em> &lambda;,</span><span>(6.1)</span>
+    </div>
+    <p>where &lsquo;<em>a</em>&rsquo; is the width of the transparency, &lsquo;<em>b</em>&rsquo; that of an opacity, &theta;<sub><em>n</em></sub> is the angle of diffraction for n<sup>th</sup> order maximum and &lambda; is the wavelength of the light used.</p>
+  </section>
+
+  <section class="card" id="procedure">
+    <h2>Procedures</h2>
+
+    <h3>A. Setting of the spectrometer</h3>
+    <ol>
+      <li>The eye-piece of the telescope T is adjusted so that the cross-wires are sharply focused. The telescope is for parallel light using a distant object. The spectrometer and the prism table are leveled with the help of a spirit level.</li>
+      <li>The grating stand is fixed on the circular table with two screws. The grating is fixed to the frame very carefully without touching its surface. The ruled surface should be towards the telescope.</li>
+    </ol>
+
+    <h3>B. Optical leveling of the grating plate</h3>
+    <ol>
+      <li>The table is rotated so that the plane of the grating is approximately inclined at an angle of 45&deg; to the axis of collimator. The telescope is set to receive the reflected light.</li>
+      <li>The table is rotated so that the plane of the grating is approximately perpendicular to the axis of collimator by observing the first order spectrum on one side of the direct image of the slit. Turn the telescope so that vertical cross wire coincides with the first order diffracted image. If this image is not symmetrical with horizontal cross wire, adjust it with the help of one of the screws P or Q. In this position, the grating lines are parallel to the axis of spectrometer.</li>
+    </ol>
+
+    <h3>C. To set the grating normal to the incident light</h3>
+    <ol>
+      <li>The telescope is placed in line with the collimator so that the vertical cross-wire fall exactly in the center of the image of the slit. The telescope is rotated by 90&deg; and fixed the position.</li>
+      <li>The table is rotated till the reflected light is observed exactly on the vertical cross-wire. The reading in this position is noted and the table is turned through 45&deg; with the plane face towards the collimator. The grating is now set normal to the incident light.</li>
+      <li>Now the telescope is placed in the first order diffracted image. Clamping the telescope in this position, the tangent screw of the telescope is turned to coincide the cross wire with the centre of the image. The readings on the vernier V<sub>1</sub> and V<sub>2</sub> are noted.</li>
+      <li>Similarly, the first order spectrum on the other side is observed and readings are noted.</li>
+      <li>The operations 3 and 4 are repeated for second order diffraction.</li>
+      <li>The above observations are repeated at least three times.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="observations">
+    <h2>Observations</h2>
+    <p>Vernier constant (V.C.) = <input class="num" id="inVC" type="number" step="any" inputmode="decimal" style="width:8em;display:inline-block"></p>
+    <p>Number of lines per inch on the grating = <input class="num" id="inLPI" type="number" step="any" inputmode="decimal" style="width:8em;display:inline-block"> &nbsp; <span class="muted">(1 inch = 2.54 cm)</span></p>
+    <p>Number of lines per cm on the grating (<em>N</em>) = <span class="frac"><span>lines per inch</span><span>2.54</span></span> = <strong class="calc" id="nOut">&hellip;</strong></p>
+    <p>&there4; Grating element (<em>a</em> + <em>b</em>) = <span class="frac"><span>1</span><span><em>N</em></span></span> = <strong class="calc" id="abOut">&hellip;</strong> cm</p>
+    <p class="muted">Hover over a result to see its working. The reading table is Table 6.1 below.</p>
+  </section>
+
+  <section class="card" id="table61">
+    <h2>Table 6.1: Table for the measurement of angle of diffraction</h2>
+    <p class="muted">Enter the telescope readings in decimal degrees (for example 20&deg; 30&prime; = 20.5). Angle of diffraction: left = |left &minus; direct|, right = |right &minus; direct|, for each vernier. Mean &theta; is the mean of the four angles of that order.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">No. obs.</th>
+            <th rowspan="2">Order of diffraction</th>
+            <th rowspan="2">Vernier</th>
+            <th colspan="3">Telescope reading (degree)</th>
+            <th colspan="3">Angle of diffraction (degree)</th>
+            <th rowspan="2">Wavelength &lambda; (cm)</th>
+          </tr>
+          <tr>
+            <th>Left</th><th>Direct</th><th>Right</th>
+            <th>Left</th><th>Right</th><th>Mean</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="2">1</td>
+            <td rowspan="2">1<sup>st</sup> order</td>
+            <td>V<sub>1</sub></td>
+            <td><input class="num" id="t11L" type="number" step="any" inputmode="decimal"></td>
+            <td><input class="num" id="t11D" type="number" step="any" inputmode="decimal"></td>
+            <td><input class="num" id="t11R" type="number" step="any" inputmode="decimal"></td>
+            <td class="calc" id="aL11">&hellip;</td>
+            <td class="calc" id="aR11">&hellip;</td>
+            <td class="calc" rowspan="2">&theta;<sub>1</sub> = <span id="th1">&hellip;</span></td>
+            <td class="calc" rowspan="2">&lambda;<sub>1</sub> = <span id="lam1">&hellip;</span></td>
+          </tr>
+          <tr>
+            <td>V<sub>2</sub></td>
+            <td><input class="num" id="t12L" type="number" step="any" inputmode="decimal"></td>
+            <td><input class="num" id="t12D" type="number" step="any" inputmode="decimal"></td>
+            <td><input class="num" id="t12R" type="number" step="any" inputmode="decimal"></td>
+            <td class="calc" id="aL12">&hellip;</td>
+            <td class="calc" id="aR12">&hellip;</td>
+          </tr>
+          <tr>
+            <td rowspan="2">2</td>
+            <td rowspan="2">2<sup>nd</sup> order</td>
+            <td>V<sub>1</sub></td>
+            <td><input class="num" id="t21L" type="number" step="any" inputmode="decimal"></td>
+            <td><input class="num" id="t21D" type="number" step="any" inputmode="decimal"></td>
+            <td><input class="num" id="t21R" type="number" step="any" inputmode="decimal"></td>
+            <td class="calc" id="aL21">&hellip;</td>
+            <td class="calc" id="aR21">&hellip;</td>
+            <td class="calc" rowspan="2">&theta;<sub>2</sub> = <span id="th2">&hellip;</span></td>
+            <td class="calc" rowspan="2">&lambda;<sub>2</sub> = <span id="lam2">&hellip;</span></td>
+          </tr>
+          <tr>
+            <td>V<sub>2</sub></td>
+            <td><input class="num" id="t22L" type="number" step="any" inputmode="decimal"></td>
+            <td><input class="num" id="t22D" type="number" step="any" inputmode="decimal"></td>
+            <td><input class="num" id="t22R" type="number" step="any" inputmode="decimal"></td>
+            <td class="calc" id="aL22">&hellip;</td>
+            <td class="calc" id="aR22">&hellip;</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">&lambda; is worked out from eq. 6.1: &lambda; = <span class="frac"><span>(<em>a</em> + <em>b</em>) sin &theta;</span><span><em>n</em></span></span>, using (<em>a</em> + <em>b</em>) from the Observations card above.</p>
+    <div id="flagNotes"></div>
+  </section>
+
+  <section class="card" id="result">
+    <h2>Result</h2>
+    <div id="resultOut"><p class="muted">Enter the lines per inch and all readings of both orders in Table 6.1 to see the working here.</p></div>
+    <div id="verdictBox"></div>
+    <p>Mean wavelength &lambda; = <span class="frac"><span>&lambda;<sub>1</sub> + &lambda;<sub>2</sub></span><span>2</span></span></p>
+    <p>(Standard value of &lambda; is 5893 &Aring; for sodium light) (1 &Aring; = 10<sup>-8</sup> cm = 10<sup>-10</sup> m)</p>
+    <p>% error = <span class="frac"><span>|&lambda; &minus; 5893|</span><span>5893</span></span> &times; 100</p>
+  </section>
+
+  <section class="card" id="precautions">
+    <h2>Precautions</h2>
+    <ol>
+      <li>The grating should be handled without touching the ruled surface.</li>
+      <li>The telescope should be focused on the brightest image of the slit while seeing the reflected image.</li>
+      <li>The ruled surface should face towards the telescope.</li>
+      <li>The light should fall on the entire grating surface.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="viva">
+    <h2>Viva-Voce</h2>
+    <ol>
+      <li>What do you mean by diffraction of light?</li>
+      <li>Point out the differences between interference and diffraction of light?</li>
+      <li>What is a diffraction grating?</li>
+      <li>What are the different types of grating?</li>
+      <li>What is a grating element?</li>
+    </ol>
+  </section>
+
+<a class="to-top" href="#top" aria-label="Back to top">&uarr; Top</a>
+
+</main>
+
+<script src="../../shared/js/maths.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var PD = window.PracticalData;                // limits and hints, see data.js (PROVISIONAL values)
+  var STD = PD.constants.standardLambdaAngstrom; // 5893 angstrom, printed in the manual
+  var AB = null;                  // grating element (a + b) in cm, full precision
+  function $(id) { return document.getElementById(id); }
+  function sig(x, n) { return window.PhysMaths.formatSig(x, n); }
+  function sci(x, d) { return window.PhysMaths.sciText(x, d); }
+  function frac(n, d) { return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; }
+  function num(el) { var v = parseFloat(el.value); return isFinite(v) ? v : null; }
+  function gap(a, b) { var d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; }
+  function ord(k) { return k === 1 ? '1st' : '2nd'; }
+
+  var ids = [], kk, vv, cc, cols = ['L', 'D', 'R'];
+  for (kk = 1; kk <= 2; kk++) { for (vv = 1; vv <= 2; vv++) { for (cc = 0; cc < 3; cc++) { ids.push('t' + kk + vv + cols[cc]); } } }
+
+  function calc() {
+    var P = PD.plausible, S = PD.spread, H = PD.hints;
+    var marks = {}, notes = [];
+    function mark(id, level, text) {
+      var m = marks[id] || (marks[id] = { level: 'warn', texts: [] });
+      if (level === 'bad') { m.level = 'bad'; }
+      if (m.texts.indexOf(text) < 0) { m.texts.push(text); }
+    }
+    function note(level, text) { notes.push({ level: level, text: text }); }
+
+    var theta = { 1: null, 2: null };
+    var lam = { 1: null, 2: null };
+    var stepsHtml = '';
+    var k, v;
+
+    var lpi = num($('inLPI'));
+    if (lpi !== null && (lpi < P.linesPerInch.min || lpi > P.linesPerInch.max)) {
+      var lpiText = 'Lines per inch looks outside the usual range (about ' + P.linesPerInch.min + ' to ' + P.linesPerInch.max +
+        '; lab gratings are often about 15000). Check the number printed on the grating.';
+      mark('inLPI', 'bad', lpiText);
+      note('bad', lpiText);
+    }
+
+    for (k = 1; k <= 2; k++) {
+      var angles = [];
+      var complete = true;
+      var aLs = {}, aRs = {};
+      for (v = 1; v <= 2; v++) {
+        var idL = 't' + k + v + 'L', idD = 't' + k + v + 'D', idR = 't' + k + v + 'R';
+        var L = num($(idL)), Dr = num($(idD)), R = num($(idR));
+        var where = 'Order ' + k + ', V' + v + ': ';
+        [[idL, L], [idD, Dr], [idR, R]].forEach(function (p) {
+          if (p[1] !== null && (p[1] < P.reading.min || p[1] > P.reading.max)) {
+            mark(p[0], 'bad', H.outOfRange);
+            note('bad', where + 'a reading (' + p[1] + ') is outside 0 to 360 degrees. ' + H.outOfRange);
+          }
+        });
+        var aL = (L !== null && Dr !== null) ? gap(L, Dr) : null;
+        var aR = (R !== null && Dr !== null) ? gap(R, Dr) : null;
+        aLs[v] = aL; aRs[v] = aR;
+        var cL = $('aL' + k + v), cR = $('aR' + k + v);
+        cL.textContent = aL === null ? '\u2026' : aL.toFixed(3);
+        cL.title = aL === null ? '' : '|' + L + ' \u2212 ' + Dr + '| = ' + aL;
+        cR.textContent = aR === null ? '\u2026' : aR.toFixed(3);
+        cR.title = aR === null ? '' : '|' + R + ' \u2212 ' + Dr + '| = ' + aR;
+        if (aL === null || aR === null) { complete = false; } else { angles.push(aL, aR); }
+
+        if (aL !== null && (aL < P.angle.min || aL > P.angle.max)) {
+          mark(idL, 'bad', H.outOfRange); mark(idD, 'bad', H.outOfRange);
+          note('bad', where + 'the left angle (' + aL.toFixed(2) + '\u00b0) looks outside the usual range. ' + H.outOfRange);
+        }
+        if (aR !== null && (aR < P.angle.min || aR > P.angle.max)) {
+          mark(idR, 'bad', H.outOfRange); mark(idD, 'bad', H.outOfRange);
+          note('bad', where + 'the right angle (' + aR.toFixed(2) + '\u00b0) looks outside the usual range. ' + H.outOfRange);
+        }
+        if (aL !== null && aR !== null) {
+          var dlr = Math.abs(aL - aR);
+          if (dlr > S.leftRightWarnDeg) {
+            var lvl = dlr > S.leftRightBadDeg ? 'bad' : 'warn';
+            mark(idL, lvl, H.leftRight); mark(idR, lvl, H.leftRight);
+            note(lvl, where + 'left and right angles differ by ' + dlr.toFixed(2) + '\u00b0. ' + H.leftRight);
+          }
+        }
+      }
+      ['L', 'R'].forEach(function (side) {
+        var a1 = side === 'L' ? aLs[1] : aRs[1], a2 = side === 'L' ? aLs[2] : aRs[2];
+        if (a1 !== null && a2 !== null) {
+          var dv = Math.abs(a1 - a2);
+          if (dv > S.vernierWarnDeg) {
+            var lv = dv > S.vernierBadDeg ? 'bad' : 'warn';
+            mark('t' + k + '1' + side, lv, H.vernier); mark('t' + k + '2' + side, lv, H.vernier);
+            note(lv, 'Order ' + k + ', ' + (side === 'L' ? 'left' : 'right') + ': V1 and V2 angles differ by ' + dv.toFixed(2) + '\u00b0. ' + H.vernier);
+          }
+        }
+      });
+
+      var thEl = $('th' + k), lamEl = $('lam' + k);
+      if (complete) {
+        var th = (angles[0] + angles[1] + angles[2] + angles[3]) / 4;
+        theta[k] = th;
+        thEl.textContent = th.toFixed(3) + '\u00b0';
+        thEl.title = '(' + angles.map(function (a) { return a.toFixed(3); }).join(' + ') + ') / 4 = ' + th;
+        if (AB !== null) {
+          var l = AB * Math.sin(th * Math.PI / 180) / k;   // eq. 6.1 solved for lambda
+          lam[k] = l;
+          lamEl.textContent = sci(l, 4);
+          lamEl.title = AB + ' \u00d7 sin(' + th + '\u00b0) / ' + k + ' = ' + l + ' cm';
+          if (l < P.lambdaCm.min || l > P.lambdaCm.max) {
+            ['L', 'D', 'R'].forEach(function (c) { mark('t' + k + '1' + c, 'bad', H.outOfRange); mark('t' + k + '2' + c, 'bad', H.outOfRange); });
+            note('bad', 'Order ' + k + ': \u03bb = ' + (l * 1e8).toFixed(0) + ' \u00c5 is outside the visible range (' +
+              (P.lambdaCm.min * 1e8) + ' to ' + (P.lambdaCm.max * 1e8) + ' \u00c5). Check the lines per inch and the readings of this order.');
+          }
+          stepsHtml += '<div class="step"><p class="formula">&lambda;<sub>' + k + '</sub> = ' +
+            frac('(<em>a</em> + <em>b</em>) sin &theta;<sub>' + k + '</sub>', k) + ' = ' +
+            frac(sci(AB, 4) + ' &times; sin ' + th.toFixed(3) + '&deg;', k) + '</p>' +
+            '<p class="result">&lambda;<sub>' + k + '</sub> = ' + sci(l, 4) + ' cm = ' + (l * 1e8).toFixed(1) + ' &Aring;</p></div>';
+        } else {
+          lamEl.textContent = '\u2026';
+          lamEl.title = 'Enter the lines per inch in Observations first.';
+        }
+      } else {
+        thEl.textContent = '\u2026'; thEl.title = '';
+        lamEl.textContent = '\u2026'; lamEl.title = '';
+      }
+    }
+
+    if (theta[1] !== null && theta[2] !== null && theta[2] <= theta[1]) {
+      note('bad', 'The 2nd order angle (' + theta[2].toFixed(2) + '\u00b0) must be larger than the 1st order angle (' + theta[1].toFixed(2) +
+        '\u00b0). Check that the orders were not swapped.');
+    }
+
+    var out = $('resultOut'), vbox = $('verdictBox');
+    vbox.innerHTML = '';
+    if (lam[1] !== null && lam[2] !== null) {
+      var mean = (lam[1] + lam[2]) / 2;
+      var meanA = mean * 1e8;
+      var pct = Math.abs(meanA - STD) / STD * 100;
+      var pairGap = Math.abs(lam[1] - lam[2]) / mean * 100;
+      var farther = Math.abs(lam[1] * 1e8 - STD) >= Math.abs(lam[2] * 1e8 - STD) ? 1 : 2;
+      if (pairGap > S.lambdaPairWarnPercent) {
+        var pl = pairGap > S.lambdaPairBadPercent ? 'bad' : 'warn';
+        ['L', 'D', 'R'].forEach(function (c) { mark('t' + farther + '1' + c, pl, H.lambdaPair); mark('t' + farther + '2' + c, pl, H.lambdaPair); });
+        note(pl, '\u03bb\u2081 and \u03bb\u2082 differ by ' + pairGap.toFixed(1) + '%. The ' + ord(farther) + ' order is further from the standard value. ' + H.lambdaPair);
+      }
+      stepsHtml +=
+        '<div class="step"><p class="formula">Mean &lambda; = ' + frac('&lambda;<sub>1</sub> + &lambda;<sub>2</sub>', 2) + ' = ' +
+        frac(sci(lam[1], 4) + ' + ' + sci(lam[2], 4), 2) + '</p>' +
+        '<p class="result">Mean &lambda; = ' + sci(mean, 4) + ' cm = ' + meanA.toFixed(1) + ' &Aring;</p></div>' +
+        '<div class="step"><p class="formula">% error = ' + frac('|&lambda; &minus; ' + STD + '|', STD) + ' &times; 100 = ' +
+        frac('|' + meanA.toFixed(1) + ' &minus; ' + STD + '|', STD) + ' &times; 100</p>' +
+        '<p class="result">% error = ' + pct.toFixed(2) + ' %</p></div>';
+      out.innerHTML = stepsHtml;
+
+      var EL = PD.errorLimits, cls, title, text;
+      if (pct <= EL.goodPercent) {
+        cls = 'good'; title = 'Good result.';
+        text = 'The mean wavelength is within ' + EL.goodPercent + '% of the standard value.';
+      } else if (pct <= EL.warnPercent) {
+        cls = 'warn'; title = 'Questionable.';
+        text = 'The error is ' + pct.toFixed(2) + '%, above ' + EL.goodPercent + '%.';
+      } else {
+        cls = 'bad'; title = 'This result may be incorrect.';
+        text = 'The error is ' + pct.toFixed(2) + '%, above ' + EL.warnPercent + '%.';
+      }
+      if (cls !== 'good') {
+        text += ' ' + H.highError;
+        if (pairGap > S.lambdaPairWarnPercent) {
+          text += ' The ' + ord(farther) + ' order result is further from the standard value, so check its readings first.';
+        }
+      }
+      vbox.innerHTML = '<div class="verdict ' + cls + '"><strong>' + title + '</strong> ' + text + '</div>';
+    } else if (stepsHtml) {
+      out.innerHTML = stepsHtml + '<p class="muted">Complete the other order to get the mean wavelength and the % error.</p>';
+    } else {
+      out.innerHTML = '<p class="muted">Enter the lines per inch and all readings of both orders in Table 6.1 to see the working here.</p>';
+    }
+
+    // apply the input flags and list the notes under Table 6.1
+    ids.concat(['inLPI']).forEach(function (id) {
+      var el = $(id);
+      el.classList.remove('flag-warn', 'flag-bad');
+      el.removeAttribute('title');
+      var m = marks[id];
+      if (m) { el.classList.add('flag-' + m.level); el.title = m.texts.join(' '); }
+    });
+    var seen = {}, items = '';
+    notes.forEach(function (n) {
+      if (seen[n.text]) { return; }
+      seen[n.text] = true;
+      items += '<li>' + (n.level === 'bad' ? '<strong>Check: </strong>' : '') + n.text + '</li>';
+    });
+    $('flagNotes').innerHTML = items ? '<ul>' + items + '</ul>' : '';
+  }
+
+  function updateGrating() {
+    var lpi = parseFloat($('inLPI').value);
+    var nEl = $('nOut'), abEl = $('abOut');
+    if (!isFinite(lpi) || lpi <= 0) {
+      AB = null;
+      nEl.textContent = '\u2026'; abEl.textContent = '\u2026';
+      nEl.title = ''; abEl.title = '';
+    } else {
+      var N = lpi / PD.constants.cmPerInch;   // lines per cm, full precision kept inside
+      AB = 1 / N;                             // grating element in cm
+      nEl.textContent = sig(N, 5) + ' lines/cm';
+      nEl.title = lpi + ' / 2.54 = ' + N;
+      abEl.textContent = sci(AB, 3);
+      abEl.title = '1 / ' + N + ' = ' + AB;
+    }
+    calc();
+  }
+
+  $('inLPI').addEventListener('input', updateGrating);
+  ids.forEach(function (id) { $(id).addEventListener('input', calc); });
+})();
+</script>
+<!-- TEST TOOLS HOOK: delete this line to remove the test bar (or set showTestTools to false in shared/js/config.js) --><script src="../../shared/js/config.js"></script><script src="../../shared/js/testtools.js"></script><script src="testdata.js"></script>
+<script src="../../shared/js/config.js"></script>
+<script src="../../shared/js/extras.js"></script>
+</body>
+</html>

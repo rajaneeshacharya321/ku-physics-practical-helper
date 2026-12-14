@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143f82">
+<title>Practical 7: Thermal conductivity of a bad conductor by Lee&rsquo;s method | KU Physics Practical Helper</title>
+<link rel="stylesheet" href="../../shared/css/styles.css">
+</head>
+<body>
+<main class="page" id="top">
+
+  <p><a href="../../index.html">&larr; All practicals</a></p>
+  <h1>Experiment No. 7: Determination of the coefficient of thermal conductivity of a bad conductor by Lee&rsquo;s method</h1>
+  <p class="muted">Kathmandu University &middot; UNG. Physics Practical. Text follows the lab manual (manual pages 26 to 29). All four manual pages are in. Fig. 7.1 and Fig. 7.2 are redrawn as schematics, not copied from the manual.</p>
+  <nav class="jump" aria-label="Sections of this practical">
+    <a href="#aim">Aim</a>
+    <a href="#apparatus">Apparatus</a>
+    <a href="#theory">Theory</a>
+    <a href="#procedure">Procedure</a>
+    <a href="#observations">Observations</a>
+    <a href="#table71">Table 7.1</a>
+    <a href="#result">Result</a>
+    <a href="#precautions">Precautions</a>
+    <a href="#viva">Viva-Voce</a>
+  </nav>
+
+  <section class="card" id="aim">
+    <h2>Aim</h2>
+    <p>Determination of the coefficient of thermal conductivity of a bad conductor by Lee&rsquo;s method.</p>
+  </section>
+
+  <section class="card" id="apparatus">
+    <h2>Apparatus required</h2>
+    <ol>
+      <li>Lee&rsquo;s disc apparatus</li>
+      <li>Two 1/10&deg;C thermometers</li>
+      <li>Circular disc of the specimen of a bad conductor (ebonite or cardboard or soft rubber)</li>
+      <li>Stop watch</li>
+      <li>Vernier callipers and micrometer screw gauge</li>
+    </ol>
+  </section>
+
+  <section class="card" id="theory">
+    <h2>Theory</h2>
+    <p>On passing steam through the cylindrical vessel (C) a steady state is reached soon. In this condition the rate at which heat is conducted across the specimen disc (D) is equal to the rate at which heat is lost through the exposed surface of the lower metallic disc (<em>M</em>). At this instant the coefficient of thermal conductivity (<em>K</em>) of the specimen disc is given by</p>
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+      <span class="formula"><em>K</em> = <span class="frac"><span><em>M s d</em></span><span>&pi; <em>r</em><sup>2</sup> (&theta;<sub>1</sub> &minus; &theta;<sub>2</sub>)</span></span> <span class="frac"><span>d&theta;</span><span>d<em>t</em></span></span></span><span>(7.1)</span>
+    </div>
+    <p>where, <em>M</em> is the mass of the metallic disc, <em>s</em> is the specific heat capacity of the lower metallic disc, <em>d</em> is the thickness of the specimen disc, <em>r</em> is the radius of the specimen disc, &theta;<sub>1</sub> and &theta;<sub>2</sub> are the temperature across the ends of the disc and <span class="frac"><span>d&theta;</span><span>d<em>t</em></span></span> is the temperature gradient across the specimen disc.</p>
+
+    <figure>
+      <svg viewBox="0 0 380 300" width="380" role="img" aria-label="Lee's apparatus: steam vessel C on the specimen disc D on the metallic disc M, with thermometers T1 and T2">
+        <g fill="none" stroke="#333" stroke-width="1.6">
+          <!-- stand clamp and rod -->
+          <ellipse cx="170" cy="40" rx="75" ry="14" fill="#fff"/>
+          <line x1="245" y1="40" x2="322" y2="40"/>
+          <rect x="322" y="30" width="22" height="20" fill="#ddd"/>
+          <line x1="333" y1="20" x2="333" y2="60"/>
+          <!-- hanging strings -->
+          <line x1="135" y1="50" x2="135" y2="166"/>
+          <line x1="205" y1="50" x2="205" y2="166"/>
+          <!-- steam vessel C -->
+          <ellipse cx="170" cy="170" rx="75" ry="14" fill="#eef4ff"/>
+          <path d="M95 170 V218 H245 V170" fill="#eef4ff"/>
+          <ellipse cx="170" cy="170" rx="75" ry="14" fill="#eef4ff"/>
+          <!-- specimen disc D -->
+          <rect x="95" y="220" width="150" height="9" fill="#fff3c4"/>
+          <!-- metallic disc M -->
+          <rect x="95" y="231" width="150" height="24" fill="#d9d9d9"/>
+          <!-- steam inlet -->
+          <line x1="95" y1="186" x2="55" y2="186" stroke-width="4"/>
+          <!-- thermometers -->
+          <line x1="245" y1="206" x2="322" y2="206" stroke-width="4" stroke="#c0392b"/>
+          <line x1="245" y1="243" x2="322" y2="243" stroke-width="4" stroke="#c0392b"/>
+        </g>
+        <g font-family="serif" font-size="15" fill="#222">
+          <text x="164" y="198" font-style="italic">C</text>
+          <text x="70" y="233" font-style="italic">D</text>
+          <text x="164" y="248" font-style="italic">M</text>
+          <text x="22" y="180" font-size="12">steam in</text>
+          <text x="330" y="210">T<tspan font-size="10" dy="3">1</tspan></text>
+          <text x="330" y="247">T<tspan font-size="10" dy="3">2</tspan></text>
+        </g>
+        <line x1="82" y1="228" x2="95" y2="225" stroke="#333" stroke-width="1.2"/>
+      </svg>
+      <figcaption><strong>Fig. 7.1</strong> Experiment setup of Lee&rsquo;s apparatus (sketch).</figcaption>
+    </figure>
+
+    <p>The rate of cooling is found by heating the metallic disc to a temperature about 10&deg;C above the steady temperature &theta;<sub>2</sub>, it is then allowed to cool and temperature is noted after every 30 seconds till the temperature falls to about 10&deg;C below &theta;<sub>2</sub>. A graph is then plotted between the temperature and time. A tangent is drawn at a point P corresponding to &theta;<sub>2</sub>. The slope of the corresponding tangent gives the value of <span class="frac"><span>d&theta;</span><span>d<em>t</em></span></span> corresponding to temperature &theta;<sub>2</sub>.</p>
+  </section>
+
+  <section class="card" id="procedure">
+    <h2>Procedures</h2>
+    <ol>
+      <li>Set the apparatus as shown in figure 7.1 so that the flat surface of the metallic disc is horizontal. Insert the specimen disc in between the lower metallic disc and the cylindrical vessel. Place the thermometers T<sub>1</sub> and T<sub>2</sub> in position.</li>
+      <li>Pass steam from the inlet of the cylindrical vessel and wait till the steady state is reached. This will take 30 to 40 minutes. When the temperatures indicated by the thermometers T<sub>1</sub> and T<sub>2</sub> are steady note down the thermometers.</li>
+      <li>Remove the cylindrical vessel and the specimen disc; and heat the metallic disc till its temperature is about 10&deg;C above the steady temperature indicated by T<sub>2</sub>. Allow it to cool and note the temperature after an interval of about 30 seconds, till its temperature falls to about 10&deg;C below &theta;<sub>2</sub>. Plot a graph between temperature and time.</li>
+      <li>Measure the diameter of the specimen disc with a vernier callipers along two diameters mutually perpendicular to each other and its thickness with a gauge at different points. Also find the mass of the metallic disc when cooled.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="observations">
+    <h2>Observations and calculations</h2>
+    <p class="muted">Mass and specific heat are filled in from the manual. Change them only if your lab gives different values. Enter the rest in cm and &deg;C.</p>
+    <p>Mass of the metallic disc &nbsp; <em>M</em> = <input class="num" id="inM" type="number" step="any" inputmode="decimal" value="860" style="width:7em;display:inline-block"> gm</p>
+    <p>Specific heat of metal &nbsp; <em>s</em> = <input class="num" id="inS" type="number" step="any" inputmode="decimal" value="0.093" style="width:7em;display:inline-block"> cal/gm&deg;C</p>
+    <p>Diameter of the disc &nbsp; <em>D</em> = <input class="num" id="inD" type="number" step="any" inputmode="decimal" style="width:7em;display:inline-block"> cm</p>
+    <p>Radius of the disc &nbsp; <em>r</em> = <span class="frac"><span><em>D</em></span><span>2</span></span> = <strong class="calc" id="rOut">&hellip;</strong> cm</p>
+    <p>Thickness of the disc &nbsp; <em>d</em> = <input class="num" id="ind" type="number" step="any" inputmode="decimal" style="width:7em;display:inline-block"> cm</p>
+    <p>Steady temperature of the thermometer T<sub>1</sub> (&theta;<sub>1</sub>) = <input class="num" id="inT1" type="number" step="any" inputmode="decimal" style="width:7em;display:inline-block"> &deg;C</p>
+    <p>Steady temperature of the thermometer T<sub>2</sub> (&theta;<sub>2</sub>) = <input class="num" id="inT2" type="number" step="any" inputmode="decimal" style="width:7em;display:inline-block"> &deg;C</p>
+    <p class="muted" id="thetaNote"></p>
+
+    <figure class="fig-example">
+      <span class="fig-badge example">Example sketch &middot; not your data</span><br>
+      <svg viewBox="0 0 360 260" width="360" role="img" aria-label="Plot of temperature versus time with a tangent at point P and the triangle d-theta, dt">
+        <g fill="none" stroke="#333" stroke-width="1.6">
+          <line x1="50" y1="20" x2="50" y2="210"/>
+          <line x1="50" y1="210" x2="335" y2="210"/>
+          <path d="M80 35 C120 120 200 160 320 185" stroke="#143f82" stroke-width="2"/>
+          <line x1="50" y1="132.5" x2="170" y2="132.5" stroke-dasharray="5 4"/>
+          <line x1="110" y1="96.9" x2="250" y2="180"/>
+          <line x1="110" y1="96.9" x2="110" y2="180" stroke-dasharray="4 3"/>
+          <line x1="110" y1="180" x2="250" y2="180" stroke-dasharray="4 3"/>
+          <path d="M50 12 L50 20 M44 18 L50 12 L56 18" />
+          <path d="M335 210 L327 204 M335 210 L327 216" />
+        </g>
+        <circle cx="170" cy="132.5" r="3.5" fill="#c0392b"/>
+        <g font-family="serif" font-size="15" fill="#222">
+          <text x="54" y="127" font-style="italic">&theta;<tspan font-size="10" dy="3">2</tspan></text>
+          <text x="176" y="126" font-style="italic">P</text>
+          <text x="88" y="145">d&theta;</text>
+          <text x="172" y="197">d<tspan font-style="italic">t</tspan></text>
+          <text x="40" y="228">O</text>
+          <text x="250" y="232">Time <tspan font-style="italic">t</tspan> &rarr;</text>
+          <text x="14" y="120" transform="rotate(-90 14 120)">Temp. &deg;C &rarr;</text>
+        </g>
+      </svg>
+      <figcaption><strong>Fig. 7.2</strong> Temperature against time, with the tangent at P.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card" id="table71">
+    <h2>Table 7.1: Table for the cooling curve</h2>
+    <p class="muted">Note the temperature of the disc about every 30 seconds while it cools from about 10&deg;C above &theta;<sub>2</sub> to about 10&deg;C below it. You do not have to fill all 52 rows.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No. of obs.</th><th>Time in secs.</th><th>Temp. of disc in &deg;C</th>
+            <th>No. of obs.</th><th>Time in secs.</th><th>Temp. of disc in &deg;C</th>
+            <th>No. of obs.</th><th>Time in secs.</th><th>Temp. of disc in &deg;C</th>
+            <th>No. of obs.</th><th>Time in secs.</th><th>Temp. of disc in &deg;C</th>
+          </tr>
+        </thead>
+        <tbody id="coolBody"></tbody>
+      </table>
+    </div>
+
+    <figure class="fig-yours">
+      <span class="fig-badge yours">Your graph &middot; drawn from Table 7.1</span>
+      <svg id="coolPlot" viewBox="0 0 760 520" width="100%" style="max-width:760px" role="img" aria-label="Cooling curve drawn from Table 7.1"></svg>
+      <figcaption id="coolCap" class="muted">Your cooling curve, from Table 7.1. It appears once two readings are entered.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card" id="result">
+    <h2>Rate of cooling and thermal conductivity</h2>
+    <p>Rate of cooling <span class="frac"><span>d&theta;</span><span>d<em>t</em></span></span> from the graph corresponding to &theta;<sub>2</sub> = <input class="num" id="inRate" type="number" step="any" inputmode="decimal" style="width:8em;display:inline-block"> &deg;C/sec.</p>
+    <p class="muted">Enter the positive value (the temperature is falling). Read it from your tangent at P as in Fig. 7.2.</p>
+    <p id="estLine" class="muted"></p>
+    <p>Hence, <em>K</em> = <span class="frac"><span><em>M s d</em></span><span>&pi; <em>r</em><sup>2</sup> (&theta;<sub>1</sub> &minus; &theta;<sub>2</sub>)</span></span> <span class="frac"><span>d&theta;</span><span>d<em>t</em></span></span></p>
+    <div id="kOut"><p class="muted">Enter M, s, D, d, &theta;<sub>1</sub>, &theta;<sub>2</sub> and the rate of cooling to see the working here.</p></div>
+    <p>(Approx. value of <em>K</em> for given bad conductor is 2&ndash;4&times;10<sup>-4</sup> in CGS unit)</p>
+  </section>
+
+  <section class="card" id="precautions">
+    <h2>Precautions</h2>
+    <ol>
+      <li>Thickness <em>d</em> of the specimen disc should be measured at a number of places on its surface.</li>
+      <li>The diameter of the specimen disc should be equal to that of the cylindrical vessel and the metallic disc; and should be measured in two perpendicular directions.</li>
+      <li>The thermometers should be placed close to the face of the specimen disc.</li>
+      <li>There should be a good thermal contact between the specimen disc and the lower surface of the cylindrical vessel and the upper surface of the metallic disc.</li>
+      <li>The steady state temperatures should be recorded only when the readings of T<sub>1</sub> and T<sub>2</sub> remain constant after an interval of about five minutes.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="viva">
+    <h2>Viva-Voce</h2>
+    <ol>
+      <li>Where have you placed your specimen?</li>
+      <li>What temperatures are being measured by the two thermometers?</li>
+      <li>Of what substances can you determine the thermal conductivity with this method?</li>
+      <li>How do you find out the rate of fall of temperature?</li>
+    </ol>
+  </section>
+
+<a class="to-top" href="#top" aria-label="Back to top">&uarr; Top</a>
+
+</main>
+
+<script src="../../shared/js/maths.js"></script>
+<script src="../../shared/js/graphpaper.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ROWS = 13, GROUPS = 4, NOBS = ROWS * GROUPS;   // 52 observations, as in Table 7.1
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : null; }
+  function sci(x, d) { return window.PhysMaths.sciText(x, d); }
+  function frac(n, d) { return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; }
+
+  // build the 52-row cooling table (13 rows x 4 column groups)
+  (function buildTable() {
+    var tb = $('coolBody'), i, g, n, tr, h;
+    for (i = 0; i < ROWS; i++) {
+      h = '';
+      for (g = 0; g < GROUPS; g++) {
+        n = g * ROWS + i + 1;
+        h += '<td>' + n + '</td>' +
+          '<td><input class="num" id="tt' + n + '" type="number" step="any" inputmode="decimal"></td>' +
+          '<td><input class="num" id="tT' + n + '" type="number" step="any" inputmode="decimal"></td>';
+      }
+      tr = document.createElement('tr');
+      tr.innerHTML = h;
+      tb.appendChild(tr);
+    }
+  })();
+
+  function points() {
+    var p = [], n, t, T;
+    for (n = 1; n <= NOBS; n++) {
+      t = val('tt' + n); T = val('tT' + n);
+      if (t !== null && T !== null) { p.push({ t: t, T: T }); }
+    }
+    return p;
+  }
+
+  // slope of temperature against time using the (up to) 5 readings nearest to theta2 (least squares)
+  function estimate(p, th2) {
+    if (th2 === null || p.length < 3) { return null; }
+    var s = p.slice().sort(function (a, b) { return Math.abs(a.T - th2) - Math.abs(b.T - th2); }).slice(0, Math.min(5, p.length));
+    var n = s.length, st = 0, sT = 0, stt = 0, stT = 0, i;
+    for (i = 0; i < n; i++) { st += s[i].t; sT += s[i].T; stt += s[i].t * s[i].t; stT += s[i].t * s[i].T; }
+    var den = n * stt - st * st;
+    if (Math.abs(den) < 1e-12) { return null; }
+    return { slope: (n * stT - st * sT) / den, n: n };
+  }
+
+  // time at which the readings cross theta2 (linear interpolation between neighbouring readings)
+  function crossing(p, th2) {
+    var q = p.slice().sort(function (a, b) { return a.t - b.t; }), i, a, b;
+    for (i = 0; i < q.length - 1; i++) {
+      a = q[i]; b = q[i + 1];
+      if (a.T !== b.T && (a.T - th2) * (b.T - th2) <= 0) {
+        return a.t + (th2 - a.T) * (b.t - a.t) / (b.T - a.T);
+      }
+    }
+    return null;
+  }
+
+  function drawPlot(p, th2, rate) {
+    var svg = $('coolPlot');
+    if (p.length < 2) { svg.innerHTML = ''; return; }
+    var L = 84, R = 736, Tp = 44, B = 440;
+    var xs = p.map(function (q) { return q.t; }), ys = p.map(function (q) { return q.T; });
+    if (th2 !== null) { ys.push(th2); }
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+    var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    if (x1 === x0) { x1 = x0 + 1; }
+    if (y1 === y0) { y1 = y0 + 1; }
+    var padY = (y1 - y0) * 0.08; y0 -= padY; y1 += padY;
+    // whole units on both axes, so the small boxes of the graph paper line up with the scale
+    var xs0 = GraphPaper.niceStep(x1 - x0, 7), ys0 = GraphPaper.niceStep(y1 - y0, 7);
+    x0 = Math.floor(x0 / xs0 + 1e-9) * xs0; x1 = Math.ceil(x1 / xs0 - 1e-9) * xs0;
+    y0 = Math.floor(y0 / ys0 + 1e-9) * ys0; y1 = Math.ceil(y1 / ys0 - 1e-9) * ys0;
+    function X(t) { return L + (t - x0) / (x1 - x0) * (R - L); }
+    function Y(T) { return B - (T - y0) / (y1 - y0) * (B - Tp); }
+    var q = p.slice().sort(function (a, b) { return a.t - b.t; });
+    var h = '<defs><clipPath id="clipPlot"><rect x="' + L + '" y="' + Tp + '" width="' + (R - L) + '" height="' + (B - Tp) + '"/></clipPath></defs>';
+    // graph paper: 10 small boxes in every unit of length (100 in every unit of area), darker line at every unit
+    h += GraphPaper.lines({ left: L, right: R, top: Tp, bottom: B,
+      xFrom: x0, xTo: x1, xStep: xs0, xMap: X, yFrom: y0, yTo: y1, yStep: ys0, yMap: Y });
+    h += '<g stroke="#333" stroke-width="1.5" fill="none"><line x1="' + L + '" y1="' + Tp + '" x2="' + L + '" y2="' + B + '"/><line x1="' + L + '" y1="' + B + '" x2="' + R + '" y2="' + B + '"/></g>';
+    h += '<polyline fill="none" stroke="#143f82" stroke-width="1.8" points="' + q.map(function (a) { return X(a.t).toFixed(1) + ',' + Y(a.T).toFixed(1); }).join(' ') + '"/>';
+    q.forEach(function (a) { h += '<circle cx="' + X(a.t).toFixed(1) + '" cy="' + Y(a.T).toFixed(1) + '" r="5" fill="#143f82" stroke="#fff" stroke-width="1.2"/>'; });
+    var cap = 'Your cooling curve, from Table 7.1.';
+    if (th2 !== null) {
+      h += '<line x1="' + L + '" y1="' + Y(th2).toFixed(1) + '" x2="' + R + '" y2="' + Y(th2).toFixed(1) + '" stroke="#888" stroke-dasharray="5 4"/>';
+      h += '<text x="' + (L + 4) + '" y="' + (Y(th2) - 4).toFixed(1) + '" font-size="14" fill="#444">\u03b8\u2082 = ' + th2 + ' \u00b0C</text>';
+      var tc = crossing(p, th2);
+      if (tc !== null) {
+        h += '<circle cx="' + X(tc).toFixed(1) + '" cy="' + Y(th2).toFixed(1) + '" r="6" fill="#c0392b"/>';
+        h += '<text x="' + (X(tc) + 9).toFixed(1) + '" y="' + (Y(th2) - 9).toFixed(1) + '" font-size="16" font-weight="700" fill="#c0392b">P</text>';
+        if (rate !== null) {
+          var dx = (x1 - x0) / 4;
+          h += '<line clip-path="url(#clipPlot)" x1="' + X(tc - dx).toFixed(1) + '" y1="' + Y(th2 + rate * dx).toFixed(1) + '" x2="' + X(tc + dx).toFixed(1) + '" y2="' + Y(th2 - rate * dx).toFixed(1) + '" stroke="#c0392b" stroke-width="1.6"/>';
+          cap += ' Red line: tangent at P (rate of cooling entered below).';
+        }
+      }
+    }
+    var sc = '', kk;
+    for (kk = 0; x0 + kk * xs0 <= x1 + 1e-9; kk++) { sc += '<text x="' + X(x0 + kk * xs0).toFixed(1) + '" y="' + (B + 22) + '" text-anchor="middle">' + GraphPaper.label(x0 + kk * xs0) + '</text>'; }
+    for (kk = 0; y0 + kk * ys0 <= y1 + 1e-9; kk++) { sc += '<text x="' + (L - 8) + '" y="' + (Y(y0 + kk * ys0) + 5).toFixed(1) + '" text-anchor="end">' + GraphPaper.label(y0 + kk * ys0) + '</text>'; }
+    h += '<g font-size="15" fill="#1c2430">' + sc +
+      '<text x="' + ((L + R) / 2) + '" y="' + (B + 62) + '" text-anchor="middle" font-size="16">Time t (s)</text>' +
+      '<text x="20" y="' + ((B + Tp) / 2) + '" font-size="16" transform="rotate(-90 20 ' + ((B + Tp) / 2) + ')" text-anchor="middle">Temperature (\u00b0C)</text></g>';
+    svg.innerHTML = h;
+    $('coolCap').textContent = cap;
+  }
+
+  function showK(rate) {
+    var out = $('kOut');
+    var M = val('inM'), s = val('inS'), D = val('inD'), d = val('ind'), t1 = val('inT1'), t2 = val('inT2');
+    if (M === null || s === null || D === null || d === null || t1 === null || t2 === null || rate === null || D <= 0 || t1 <= t2) {
+      out.innerHTML = '<p class="muted">Enter M, s, D, d, &theta;<sub>1</sub> (higher than &theta;<sub>2</sub>), &theta;<sub>2</sub> and the rate of cooling to see the working here.</p>';
+      return;
+    }
+    var r = D / 2;
+    var num = M * s * d;                         // M s d
+    var den = Math.PI * r * r * (t1 - t2);       // pi r^2 (theta1 - theta2)
+    var K = num / den * rate;                    // eq. 7.1, full precision inside
+    var html =
+      '<div class="step"><p class="formula"><em>M s d</em> = ' + M + ' &times; ' + s + ' &times; ' + d + '</p>' +
+      '<p class="result"><em>M s d</em> = ' + PhysMaths.plain(Number(num.toPrecision(6))) + '</p></div>' +
+      '<div class="step"><p class="formula">&pi; <em>r</em><sup>2</sup> (&theta;<sub>1</sub> &minus; &theta;<sub>2</sub>) = &pi; &times; ' + PhysMaths.plain(Number(r.toPrecision(6))) + '<sup>2</sup> &times; (' + t1 + ' &minus; ' + t2 + ')</p>' +
+      '<p class="result">&pi; <em>r</em><sup>2</sup> (&theta;<sub>1</sub> &minus; &theta;<sub>2</sub>) = ' + PhysMaths.plain(Number(den.toPrecision(6))) + '</p></div>' +
+      '<div class="step"><p class="formula"><em>K</em> = ' + frac('<em>M s d</em>', '&pi; <em>r</em><sup>2</sup> (&theta;<sub>1</sub> &minus; &theta;<sub>2</sub>)') + ' &times; ' + frac('d&theta;', 'd<em>t</em>') + ' = ' + frac(PhysMaths.plain(Number(num.toPrecision(6))), PhysMaths.plain(Number(den.toPrecision(6)))) + ' &times; ' + rate + '</p>' +
+      '<p class="result"><em>K</em> = ' + sci(K, 3) + ' cal cm<sup>-1</sup> s<sup>-1</sup> &deg;C<sup>-1</sup> (CGS)</p></div>';
+    if (K >= 2e-4 && K <= 4e-4) {
+      html += '<div class="verdict good">Inside the approximate range printed in the manual (2 to 4 &times; 10<sup>-4</sup> CGS).</div>';
+    } else {
+      html += '<div class="verdict warn">Outside the approximate range printed in the manual (2 to 4 &times; 10<sup>-4</sup> CGS). The specimen may differ, but check <em>d</em>, <em>D</em>, &theta;<sub>1</sub>, &theta;<sub>2</sub> and especially the slope d&theta;/d<em>t</em> first, since it is the hardest value to read from the graph.</div>';
+    }
+    out.innerHTML = html;
+  }
+
+  function update() {
+    // radius r = D / 2, full precision inside, shown to 4 decimals
+    var D = val('inD'), rEl = $('rOut');
+    if (D !== null && D > 0) {
+      rEl.textContent = (D / 2).toFixed(4);
+      rEl.title = D + ' / 2 = ' + (D / 2);
+    } else {
+      rEl.textContent = '\u2026'; rEl.title = '';
+    }
+    // theta1 (steam side) must be higher than theta2
+    var t1 = val('inT1'), t2 = val('inT2');
+    var a = $('inT1'), b = $('inT2'), note = $('thetaNote');
+    a.classList.remove('flag-bad'); b.classList.remove('flag-bad');
+    note.textContent = '';
+    if (t1 !== null && t2 !== null && t1 <= t2) {
+      a.classList.add('flag-bad'); b.classList.add('flag-bad');
+      note.textContent = '\u03b8\u2081 should be higher than \u03b8\u2082 (T\u2081 is on the steam side). Check which thermometer is which, or wait for the steady state.';
+    }
+
+    var p = points();
+    var rate = val('inRate');
+    drawPlot(p, t2, (rate !== null && rate > 0) ? rate : null);
+
+    // estimate of the rate of cooling from the table
+    var est = estimate(p, t2), line = $('estLine');
+    if (est && est.slope < 0) {
+      var e = -est.slope;
+      line.innerHTML = 'Check from your table: the slope of the ' + est.n + ' readings nearest &theta;<sub>2</sub> (least squares) gives d&theta;/d<em>t</em> &asymp; ' + PhysMaths.plain(Number(e.toPrecision(4))) + ' &deg;C/sec. Compare it with your tangent. ' +
+        '<button type="button" class="btn" id="useEst">Use this value</button>';
+      $('useEst').onclick = function () { $('inRate').value = Number(e.toPrecision(5)); update(); };
+    } else if (est) {
+      line.textContent = 'The readings nearest \u03b8\u2082 do not fall with time. Check the times and temperatures in Table 7.1.';
+    } else {
+      line.textContent = 'Enter \u03b8\u2082 and at least 3 readings in Table 7.1 to get a check value for the rate of cooling.';
+    }
+
+    showK(rate);
+  }
+
+  var ids = ['inM', 'inS', 'inD', 'ind', 'inT1', 'inT2', 'inRate'], n;
+  for (n = 1; n <= NOBS; n++) { ids.push('tt' + n, 'tT' + n); }
+  ids.forEach(function (id) { $(id).addEventListener('input', update); });
+  update();
+})();
+</script>
+<!-- TEST TOOLS HOOK: delete this line to remove the test bar (or set showTestTools to false in shared/js/config.js) --><script src="../../shared/js/config.js"></script><script src="../../shared/js/testtools.js"></script><script src="testdata.js"></script>
+<script src="../../shared/js/config.js"></script>
+<script src="../../shared/js/extras.js"></script>
+</body>
+</html>

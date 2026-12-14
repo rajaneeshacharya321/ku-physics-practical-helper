@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph helper test (throw-away page) | KU Physics Practical Helper</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page" id="top">
+  <h1>Graph helper test</h1>
+  <p class="muted">Working page for <code>shared/js/graph.js</code>. Not linked from the site. Delete this file when the graphs are on the practical pages (see the README "Graph upgrade plan"). All numbers below are made up.</p>
+
+  <section class="card">
+    <h2>Self-test of the scale rule</h2>
+    <ul id="selftest"></ul>
+  </section>
+
+  <section class="card">
+    <h2>1. Like practical 5: mean V against h (starts at zero, with a fitted line)</h2>
+    <div id="g1"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Like practical 4: refractive index against concentration (Y axis does not start at zero)</h2>
+    <div id="g2"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Like practical 1: time period against distance (side A on +X, side B on &minus;X, two sets)</h2>
+    <div id="g3"></div>
+  </section>
+
+  <section class="card">
+    <h2>4. Empty graph</h2>
+    <div id="g4"></div>
+  </section>
+</main>
+
+<script src="js/graph.js"></script>
+<script>
+(function () {
+  'use strict';
+  var G = window.PhysGraph;
+
+  // ---- self-test: hand-worked scales from the README plan ----
+  var tests = [
+    { name: 'x 0.8 to 2.6 (from zero)', got: G.niceScale(0.8, 2.6), want: { lo: 0, hi: 3, major: 0.5, minor: 0.05, broken: false } },
+    { name: 'y 0.00974 to 0.03165 (from zero)', got: G.niceScale(0.00974, 0.03165), want: { lo: 0, hi: 0.035, major: 0.005, minor: 0.0005, broken: false } },
+    { name: 'refractive index 1.331 to 1.400', got: G.niceScale(1.331, 1.400), want: { lo: 1.33, hi: 1.4, major: 0.01, minor: 0.001, broken: true } },
+    { name: 'distance -48.4 to 48.7', got: G.niceScale(-48.4, 48.7), want: { lo: -50, hi: 50, major: 10, minor: 1, broken: false } },
+    { name: 'load 0 to 8', got: G.niceScale(0, 8), want: { lo: 0, hi: 8, major: 1, minor: 0.1, broken: false } },
+    { name: 'temperature 58 to 80 (breaks, not from zero)', got: G.niceScale(58, 80), want: { lo: 58, hi: 80, major: 2, minor: 0.2, broken: true } },
+    { name: 'one value only (5, 5)', got: G.niceScale(5, 5), want: { lo: 4, hi: 6, major: 0.2, minor: 0.02, broken: true } }
+  ];
+  var ul = document.getElementById('selftest');
+  tests.forEach(function (t) {
+    var ok = ['lo', 'hi', 'major', 'minor', 'broken'].every(function (k) {
+      return typeof t.want[k] === 'boolean' ? t.got[k] === t.want[k] : Math.abs(t.got[k] - t.want[k]) < 1e-9;
+    });
+    var li = document.createElement('li');
+    li.textContent = (ok ? 'PASS ' : 'FAIL ') + t.name + ': lo ' + t.got.lo + ', hi ' + t.got.hi + ', big box ' + t.got.major + ', small box ' + t.got.minor + ', broken ' + t.got.broken +
+      (ok ? '' : '   (expected lo ' + t.want.lo + ', hi ' + t.want.hi + ', big ' + t.want.major + ', small ' + t.want.minor + ', broken ' + t.want.broken + ')');
+    li.style.color = ok ? '#1b6e2d' : '#b3261e';
+    ul.appendChild(li);
+  });
+
+  // ---- 1 ----
+  var hs = [0.8, 1.4, 2.0, 2.6];
+  G.draw(document.getElementById('g1'), {
+    title: 'Flow rate against height difference',
+    xTitle: 'height difference h', xUnit: 'cm', yTitle: 'mean flow rate V', yUnit: 'cc/s',
+    series: [{ name: 'mean V', points: hs.map(function (h) { return { x: h, y: 0.012172 * h }; }), fit: true }]
+  });
+
+  // ---- 2 ----
+  var conc = [0, 5, 10, 20, 40], mu = [1.333, 1.3403, 1.3478, 1.3639, 1.3997];
+  G.draw(document.getElementById('g2'), {
+    title: 'Refractive index against concentration',
+    xTitle: 'concentration', xUnit: '%', yTitle: 'refractive index \u03bc', yUnit: '',
+    series: [{ name: '\u03bc', points: conc.map(function (c, i) { return { x: c, y: mu[i] }; }), line: 'straight' }]
+  });
+
+  // ---- 3 ----
+  function T(l) { return 2 * Math.PI * Math.sqrt((l + 600 / l) / 980); }
+  var dA = [48.7, 40, 30, 20, 10, 5.4], dB = [48.4, 40, 30, 20, 10, 5.2];
+  G.draw(document.getElementById('g3'), {
+    title: 'Time period against distance from C.G.',
+    xTitle: 'distance from C.G.', xUnit: 'cm', yTitle: 'time period T', yUnit: 's', xAbsLabels: true,
+    series: [
+      { name: 'side A', points: dA.map(function (d) { return { x: d, y: T(d) }; }), line: 'smooth' },
+      { name: 'side B', points: dB.map(function (d) { return { x: -d, y: T(d) }; }), line: 'smooth' }
+    ],
+    lines: [{ x1: -50, y1: 1.8, x2: 50, y2: 1.8, color: '#b3261e', dash: '6 4' }]
+  });
+
+  // ---- 4 ----
+  G.draw(document.getElementById('g4'), { series: [{ points: [] }], emptyText: 'Enter the readings to see the graph.' });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# one-off patch and check scripts used while building the site
+_fix*.py
+_balance.py
+_sitecheck.js
+_sitecheck.py

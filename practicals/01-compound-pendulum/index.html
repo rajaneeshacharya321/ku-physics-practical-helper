@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143f82">
+<title>Practical 1: g by compound pendulum | KU Physics Practical Helper</title>
+<link rel="stylesheet" href="../../shared/css/styles.css">
+</head>
+<body>
+<main class="page" id="top">
+
+  <p><a href="../../index.html">&larr; All practicals</a></p>
+  <h1>Experiment No. 1: Determination of the acceleration due to gravity using a compound pendulum</h1>
+  <p class="muted">Kathmandu University &middot; UNG. Physics Practical &middot; lab manual pages 4 to 7. Figures 1.1 and 1.2 are redrawn from the manual; Fig. 1.2 is only an example.</p>
+  <nav class="jump" aria-label="Sections of this practical">
+    <a href="#theory">Theory</a>
+    <a href="#procedure">Procedure</a>
+    <a href="#observations">Table 1.1</a>
+    <a href="#plot-card">Graph</a>
+    <a href="#graph">Table 1.2</a>
+    <a href="#calculation">Calculation</a>
+    <a href="#precautions">Precautions</a>
+    <a href="#viva">Viva</a>
+  </nav>
+
+  <section class="card" id="aim">
+    <h2>Aim</h2>
+    <p>Determination of the acceleration due to gravity using a compound pendulum.</p>
+  </section>
+
+  <section class="card" id="apparatus">
+    <h2>Apparatus required</h2>
+    <ol>
+      <li>A compound pendulum</li>
+      <li>A wedge</li>
+      <li>Stop watch</li>
+      <li>Meter rod</li>
+    </ol>
+  </section>
+
+  <section class="card" id="theory">
+    <h2>Theory</h2>
+    <p>The time period of a compound pendulum oscillating with a small amplitude is</p>
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+      <span class="formula"><em>T</em> = 2&pi; <span class="rad">&radic;</span><span class="radicand"><span class="frac"><span><em>I</em></span><span><em>m g l</em></span></span></span></span><span>(1.1)</span>
+    </div>
+    <p>where <em>I</em> is the moment of inertia of the pendulum bar about the axis of rotation, <em>l</em> is the distance between the center of suspension and center of gravity (C.G.).</p>
+
+    <figure>
+      <svg viewBox="0 0 260 360" role="img" aria-label="View of a compound pendulum: a long bar with a row of holes, hung from a knife-edge resting on a bracket" xmlns="http://www.w3.org/2000/svg" style="max-width:260px;width:100%">
+        <rect x="1" y="1" width="258" height="358" fill="#fff" stroke="#cfd8e6"/>
+        <rect x="88" y="12" width="24" height="338" fill="#d5dce8" stroke="#1c2430" stroke-width="1.5"/>
+        <g fill="#fff" stroke="#5d6b7c" stroke-width="1">
+          <circle cx="100" cy="26" r="3.5"/><circle cx="100" cy="42" r="3.5"/><circle cx="100" cy="58" r="3.5"/>
+          <circle cx="100" cy="74" r="3.5"/><circle cx="100" cy="90" r="3.5"/><circle cx="100" cy="106" r="3.5"/>
+          <circle cx="100" cy="122" r="3.5"/><circle cx="100" cy="138" r="3.5"/><circle cx="100" cy="154" r="3.5"/>
+          <circle cx="100" cy="170" r="3.5"/><circle cx="100" cy="186" r="3.5"/><circle cx="100" cy="202" r="3.5"/>
+          <circle cx="100" cy="218" r="3.5"/><circle cx="100" cy="234" r="3.5"/><circle cx="100" cy="250" r="3.5"/>
+          <circle cx="100" cy="266" r="3.5"/><circle cx="100" cy="282" r="3.5"/><circle cx="100" cy="298" r="3.5"/>
+          <circle cx="100" cy="314" r="3.5"/><circle cx="100" cy="330" r="3.5"/>
+        </g>
+        <rect x="42" y="78" width="116" height="10" rx="2" fill="#5d6b7c"/>
+        <rect x="50" y="62" width="14" height="26" fill="#e6effc" stroke="#1f5fbf"/>
+        <rect x="136" y="62" width="14" height="26" fill="#e6effc" stroke="#1f5fbf"/>
+        <line x1="70" y1="90" x2="130" y2="90" stroke="#b3261e" stroke-width="4" stroke-linecap="round"/>
+        <g font-family="system-ui,Arial,sans-serif" font-size="13" fill="#1c2430">
+          <text x="165" y="94" fill="#b3261e" font-weight="600">Knife-edge</text>
+          <text x="165" y="76" fill="#143f82" font-weight="600">Bracket</text>
+          <text x="125" y="200">Bar with holes</text>
+          <text x="125" y="140">&#8593; side A</text>
+          <text x="125" y="290">&#8595; side B</text>
+        </g>
+      </svg>
+      <figcaption><strong>Fig. 1.1</strong> View of a compound pendulum.</figcaption>
+    </figure>
+
+    <p>Let <em>L</em> be the length of equivalent simple pendulum, having same time period, then the time period,</p>
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+      <span class="formula"><em>T</em> = 2&pi; <span class="rad">&radic;</span><span class="radicand"><span class="frac"><span><em>L</em></span><span><em>g</em></span></span></span></span><span>(1.2)</span>
+    </div>
+    <p>where</p>
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+      <span class="formula"><em>L</em> = <em>l</em> + <span class="frac"><span><em>k</em>&sup2;</span><span><em>l</em></span></span></span><span>(1.3)</span>
+    </div>
+    <p>where <em>k</em> is radius of gyration.</p>
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+      <span class="formula"><em>g</em> = 4&pi;&sup2; <span class="frac"><span><em>L</em></span><span><em>T</em>&sup2;</span></span></span><span>(1.4)</span>
+    </div>
+    <p>The centre of suspension and centre of oscillation are interchangeable.</p>
+    <p>If a horizontal line ABCDE is drawn it cuts the graph at the points A, B and D, E about which the time period is the same. The points A and D or B and E lie on the opposite sides of the centre of gravity at unequal distances such that the time period about these points is the same. Hence, one of these corresponds to the centre of suspension and the other to the centre of oscillation. The distance AD or BE gives the length of the equivalent simple pendulum.</p>
+
+    <figure class="fig-example">
+      <span class="fig-badge example">Example from the manual &middot; not your data</span><br>
+      <svg viewBox="0 0 560 340" role="img" aria-label="Example graph of time period T against distance from C.G., side A on +X and side B on -X, with horizontal lines ABCDE and A'B'C'D'E'" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;width:100%">
+        <style>.g12ax{stroke:#1c2430;stroke-width:1.5;fill:none}.g12c{stroke:#1f5fbf;stroke-width:2.5;fill:none}.g12{stroke:#b26a00;stroke-width:1.3;stroke-dasharray:6 4}.g12dot{fill:#b3261e}.g12t{font:600 13px system-ui,Arial,sans-serif;fill:#143f82}.g12l{font:13px system-ui,Arial,sans-serif;fill:#1c2430}</style>
+        <rect x="1" y="1" width="558" height="338" fill="#fff" stroke="#cfd8e6"/>
+        <line x1="18" y1="310" x2="542" y2="310" class="g12ax"/>
+        <line x1="280" y1="310" x2="280" y2="12" class="g12ax"/>
+        <path d="M254 57 L252 78 L250 96 L248 112 L246 126 L243 138 L241 150 L239 160 L237 169 L235 177 L233 184 L231 191 L228 197 L226 203 L224 208 L222 212 L220 216 L218 220 L216 223 L213 226 L211 229 L209 231 L207 233 L205 235 L203 237 L200 239 L198 240 L196 241 L194 242 L185 245 L177 245 L168 245 L160 243 L151 240 L142 237 L134 233 L125 228 L117 223 L108 218 L99 213 L91 207 L82 202 L74 196 L65 190 L56 184 L48 178 L39 172 L31 166 L22 160 L13 154" class="g12c"/>
+        <path d="M306 42 L308 64 L310 82 L312 99 L314 113 L317 126 L319 138 L321 149 L323 158 L325 167 L327 174 L329 181 L332 188 L334 193 L336 199 L338 203 L340 208 L342 211 L344 215 L347 218 L349 221 L351 224 L353 226 L355 228 L357 230 L360 232 L362 233 L364 235 L366 236 L375 239 L383 240 L392 240 L400 238 L409 236 L418 233 L426 229 L435 225 L443 220 L452 215 L461 210 L469 204 L478 199 L486 193 L495 188 L504 182 L512 176 L521 170 L529 164 L538 158 L547 152" class="g12c"/>
+        <line x1="22" y1="158" x2="540" y2="158" class="g12"/>
+        <circle cx="19" cy="158" r="3.5" class="g12dot"/><text x="5" y="150" class="g12t">A</text>
+        <circle cx="240" cy="158" r="3.5" class="g12dot"/><text x="226" y="150" class="g12t">B</text>
+        <circle cx="280" cy="158" r="3.5" class="g12dot"/><text x="288" y="150" class="g12t">C</text>
+        <circle cx="323" cy="158" r="3.5" class="g12dot"/><text x="331" y="150" class="g12t">D</text>
+        <circle cx="538" cy="158" r="3.5" class="g12dot"/><text x="546" y="150" class="g12t">E</text>
+        <line x1="22" y1="188" x2="540" y2="188" class="g12"/>
+        <circle cx="62" cy="188" r="3.5" class="g12dot"/><text x="48" y="180" class="g12t">A'</text>
+        <circle cx="232" cy="188" r="3.5" class="g12dot"/><text x="218" y="180" class="g12t">B'</text>
+        <circle cx="280" cy="188" r="3.5" class="g12dot"/><text x="288" y="180" class="g12t">C'</text>
+        <circle cx="332" cy="188" r="3.5" class="g12dot"/><text x="340" y="180" class="g12t">D'</text>
+        <circle cx="495" cy="188" r="3.5" class="g12dot"/><text x="503" y="180" class="g12t">E'</text>
+        <text x="22" y="330" class="g12l">-X (side B)</text>
+        <text x="470" y="330" class="g12l">+X (side A)</text>
+        <text x="272" y="326" class="g12l">O</text>
+        <text x="330" y="330" class="g12l">Distance from C.G.</text>
+        <text transform="translate(268,60) rotate(-90)" class="g12l">Time period T</text>
+      </svg>
+      <figcaption><strong>Fig. 1.2</strong> Time period vs. distance from C.G. (example)</figcaption>
+    </figure>
+  </section>
+
+  <section class="card" id="procedure">
+    <h2>Procedures</h2>
+    <ol>
+      <li>The pendulum is balanced on a wedge and the position of the center of gravity is marked.</li>
+      <li>The knife-edge is placed in the first hole on one side A.</li>
+      <li>The pendulum is suspended from the knife-edge placing it on a well leveled bracket in the wall. The pendulum should be parallel to the wall.</li>
+      <li>The pendulum is set into vibration with a small amplitude of about 4&deg;. The time taken for 20 vibrations is noted with the help of an accurate stopwatch. This operation is repeated once again.</li>
+      <li>The distance between the C.G. and the edge of the knife-edge is measured.</li>
+      <li>The observations are repeated with knife-edges in the 2<sup>nd</sup>, 3<sup>rd</sup>, 4<sup>th</sup>, etc. holes.</li>
+      <li>Now, the pendulum is suspended on the knife-edge on the other side B and the observation is repeated again.</li>
+      <li>The graph of the time period versus the distance from the C.G. is plotted taking Y-axis in the middle of the graph paper and the distance for the side A is taken along the +X-axis and &ndash;X-axis for side B.</li>
+      <li>Two lines ABCDE and A'B'C'D'E' are drawn parallel to the X-axis on the curves.</li>
+      <li>The distances AD and BE are measured. Similarly the distances A'D' and B'E' are measured.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="constants">
+    <h2>Constants and standard values</h2>
+    <p>The standard value of <em>g</em> = 9.8 m/s&sup2; in SI unit and <em>g</em> = <span id="stdG"></span> cm/s&sup2; in CGS unit. Oscillations timed per reading: <span id="nOsc"></span>.</p>
+  </section>
+
+  <section class="card" id="observations">
+    <h2>Observations</h2>
+    <h3>Table 1.1: Table for time period versus distance from C.G.</h3>
+    <p>Enter the time for 20 oscillations twice for each hole, and the distance of the knife-edge from the C.G. Mean time and <em>T</em> = <span class="frac"><span>mean</span><span>20</span></span> are worked out for you.</p>
+
+    <div class="pair-bar">
+      <p class="muted pair-hint">Side A and Side B are joined like the table in the manual. Use the button to split them apart or join them again.</p>
+      <button class="btn" id="pairToggle" type="button" aria-pressed="false">Split tables</button>
+    </div>
+    <div class="pair joined" id="pair">
+      <div class="side-box">
+        <div class="side-title">Side A</div>
+        <div class="table-wrap"><table id="tableA"></table></div>
+      </div>
+      <div class="side-box">
+        <div class="side-title">Side B</div>
+        <div class="table-wrap"><table id="tableB"></table></div>
+      </div>
+    </div>
+
+    <p id="tableNote"></p>
+  </section>
+
+  <section class="card" id="plot-card">
+    <h2>Your graph: time period against distance from C.G.</h2>
+    <p>Side A on +X, side B on &minus;X, Y axis in the middle. On your own graph paper, join the points with a free-hand curve.</p>
+    <figure class="fig-yours">
+      <span class="fig-badge yours">Your graph &middot; drawn from Table 1.1</span>
+      <div id="plot"></div>
+    </figure>
+  </section>
+
+  <section class="card" id="graph">
+    <h2>From the graph,</h2>
+    <h3>Table 1.2: Length of equivalent simple pendulum versus time period</h3>
+    <p>Plot T against distance from the C.G. (Table 1.1), draw the two horizontal lines ABCDE and A'B'C'D'E', and measure AD, BE, A'D' and B'E' on the graph. Enter those lengths and the time period T of each horizontal line (read from the T axis). Mean <em>L</em> is worked out for you, and so is <span class="frac"><span><em>L</em></span><span><em>T</em>&sup2;</span></span>.</p>
+    <div class="table-wrap"><table id="table12"></table></div>
+    <p id="table12Note" class="muted"></p>
+  </section>
+
+  <section class="card" id="calculation">
+    <h2>Calculation</h2>
+    <div id="calcSteps"><p class="muted">Fill in both rows of Table 1.2 to see the steps.</p></div>
+  </section>
+
+  <section class="card" id="precautions">
+    <h2>Precautions</h2>
+    <ol>
+      <li>The knife-edge should be horizontal and the bar pendulum parallel to the wall.</li>
+      <li>The amplitude of oscillation should be small (nearly 4&deg;).</li>
+      <li>The distance should be measured from the knife-edge.</li>
+      <li>The graph drawn should be free-hand curve.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="viva">
+    <h2>Viva-Voce</h2>
+    <ol>
+      <li>What is a compound pendulum and how does it differ from a simple pendulum?</li>
+      <li>Are there any drawbacks in a compound pendulum? If yes, what are they?</li>
+      <li>How does the period vary with the distance of the knife-edge from the C.G. of the pendulum?</li>
+      <li>Distinguish between the centre of suspension and centre of oscillation.</li>
+      <li>What are moment of inertia and radius of gyration?</li>
+    </ol>
+  </section>
+
+<a class="to-top" href="#top" aria-label="Back to top">&uarr; Top</a>
+
+</main>
+
+<script src="../../shared/js/maths.js"></script>
+<script src="data.js"></script>
+<script src="../../shared/js/graphpaper.js"></script>
+<script src="graph.js"></script>
+<script src="../../shared/js/config.js"></script>
+<script src="../../shared/js/testtools.js"></script>
+<script src="testdata.js"></script>
+<script>
+(function () {
+  'use strict';
+  var M = window.PhysMaths, D = window.PracticalData;
+
+  document.getElementById('stdG').textContent = D.constants.standardG;
+  document.getElementById('nOsc').textContent = D.constants.oscillations;
+
+  function num(v) {
+    var x = parseFloat(v);
+    return isFinite(x) ? x : null;
+  }
+
+  function flagInput(el, value, range) {
+    el.classList.remove('flag-warn', 'flag-bad');
+    el.title = '';
+    if (value === null) return;
+    if (value < range.min || value > range.max) {
+      el.classList.add('flag-bad');
+      el.title = D.hints.outOfRange;
+    }
+  }
+
+  function buildTable(tableId, side) {
+    var t = document.getElementById(tableId);
+    var head = '<tr><th>No. of obs.</th><th>Time for 20 osc. 1 (s)</th><th>Time for 20 osc. 2 (s)</th>' +
+               '<th>Mean time (s)</th><th>Time period T (s)</th><th>Dist. from C.G. (cm)</th></tr>';
+    var rows = '';
+    for (var i = 1; i <= D.table11.rows; i++) {
+      rows += '<tr data-side="' + side + '" data-row="' + i + '">' +
+        '<td>' + i + '</td>' +
+        '<td><input class="num" data-f="time1" type="number" step="any" inputmode="decimal"></td>' +
+        '<td><input class="num" data-f="time2" type="number" step="any" inputmode="decimal"></td>' +
+        '<td class="calc" data-f="mean"></td>' +
+        '<td class="calc" data-f="T"></td>' +
+        '<td><input class="num" data-f="distance" type="number" step="any" inputmode="decimal"></td>' +
+        '</tr>';
+    }
+    t.innerHTML = head + rows;
+  }
+
+  function updateRow(tr) {
+    var f = function (name) { return tr.querySelector('[data-f="' + name + '"]'); };
+    var t1 = num(f('time1').value), t2 = num(f('time2').value), d = num(f('distance').value);
+    var meanCell = f('mean'), tCell = f('T');
+    var note = '';
+
+    flagInput(f('time1'), t1, D.plausible.time20);
+    flagInput(f('time2'), t2, D.plausible.time20);
+    flagInput(f('distance'), d, D.plausible.distance);
+
+    if (t1 !== null && t2 !== null) {
+      var mean = M.mean([t1, t2]);
+      var T = mean / D.constants.oscillations;
+      meanCell.textContent = M.formatFixed(mean, 2);
+      tCell.textContent = M.formatFixed(T, 3);
+      meanCell.title = '(' + t1 + ' + ' + t2 + ') / 2 = ' + mean;
+      tCell.title = mean + ' / ' + D.constants.oscillations + ' = ' + T;
+
+      var diff = Math.abs(t1 - t2) / mean * 100;
+      var cls = diff > D.spread.timePairBadPercent ? 'flag-bad' :
+                diff > D.spread.timePairWarnPercent ? 'flag-warn' : '';
+      [f('time1'), f('time2')].forEach(function (el) {
+        if (cls && !el.classList.contains('flag-bad')) el.classList.add(cls);
+        if (cls) el.title = D.hints.timePair;
+      });
+    } else {
+      meanCell.textContent = '';
+      tCell.textContent = '';
+      meanCell.title = '';
+      tCell.title = '';
+    }
+  }
+
+  buildTable('tableA', 'A');
+  buildTable('tableB', 'B');
+
+  // Side A and Side B: joined (like the manual) or split apart
+  var pair = document.getElementById('pair');
+  var toggle = document.getElementById('pairToggle');
+  function setPair(joined) {
+    pair.classList.toggle('joined', joined);
+    pair.classList.toggle('split', !joined);
+    toggle.textContent = joined ? 'Split tables' : 'Join tables';
+    toggle.setAttribute('aria-pressed', joined ? 'false' : 'true');
+  }
+  setPair(window.matchMedia('(min-width: 900px)').matches);
+  toggle.addEventListener('click', function () {
+    setPair(!pair.classList.contains('joined'));
+  });
+
+  document.querySelectorAll('#tableA, #tableB').forEach(function (table) {
+    table.addEventListener('input', function (e) {
+      var tr = e.target.closest('tr');
+      if (tr && tr.dataset.row) updateRow(tr);
+    });
+  });
+})();
+</script>
+<script>
+/* Table 1.2: L from the graph (AD, BE and A'D', B'E'), mean L, T, L/T^2, then the calculation steps */
+(function () {
+  'use strict';
+  var M = window.PhysMaths, D = window.PracticalData;
+  var labels = [["AD", "BE"], ["A'D'", "B'E'"]];
+  var rowData = [null, null];   // per row: { meanL, T, ratio } once complete
+
+  function num(v) {
+    var x = parseFloat(v);
+    return isFinite(x) ? x : null;
+  }
+
+  function flagInput(el, value, range) {
+    el.classList.remove('flag-warn', 'flag-bad');
+    el.title = '';
+    if (value === null) return;
+    if (value < range.min || value > range.max) {
+      el.classList.add('flag-bad');
+      el.title = D.hints.outOfRange;
+    }
+  }
+
+  var table = document.getElementById('table12');
+  var head = '<tr><th>No. of obs.</th><th>Length of equivalent simple pendulum I (cm)</th>' +
+             '<th>Length of equivalent simple pendulum II (cm)</th><th>Mean L (cm)</th>' +
+             '<th>Time period T (s)</th><th>' + frac('<em>L</em>', '<em>T</em>&sup2;') + ' (cm/s&sup2;)</th></tr>';
+  var rows = '';
+  for (var i = 0; i < labels.length; i++) {
+    rows += '<tr data-row="' + (i + 1) + '">' +
+      '<td>' + (i + 1) + '</td>' +
+      '<td>' + labels[i][0] + ' = <input class="num" data-f="l1" type="number" step="any" inputmode="decimal"></td>' +
+      '<td>' + labels[i][1] + ' = <input class="num" data-f="l2" type="number" step="any" inputmode="decimal"></td>' +
+      '<td class="calc" data-f="meanL"></td>' +
+      '<td><input class="num" data-f="T" type="number" step="any" inputmode="decimal"></td>' +
+      '<td class="calc" data-f="ratio"></td>' +
+      '</tr>';
+  }
+  table.innerHTML = head + rows;
+
+  function fmt(x, d) { return M.formatFixed(x, d); }
+
+  function frac(n, d) {
+    return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>';
+  }
+
+  function percentStep(g, r1, r2) {
+    var std = D.constants.standardG;
+    var pct = Math.abs(g - std) / std * 100;
+    var lim = D.errorLimits;
+    var cls = pct <= lim.goodPercent ? 'good' : (pct <= lim.warnPercent ? 'warn' : 'bad');
+    var msg = cls === 'good' ? 'Good result: the error is within ' + lim.goodPercent + '%.' :
+              cls === 'warn' ? 'Questionable: the error is above ' + lim.goodPercent + '% but within ' + lim.warnPercent + '%.' :
+              'This result may be incorrect: the error is above ' + lim.warnPercent + '%.';
+    var extra = '';
+    if (cls !== 'good') {
+      extra += '<p>' + D.hints.highError + '</p>';
+      var expected = std / (4 * Math.PI * Math.PI);
+      var mid = (r1.ratio + r2.ratio) / 2;
+      var gap = Math.abs(r1.ratio - r2.ratio) / mid * 100;
+      if (gap > D.spread.lengthPairWarnPercent) {
+        var far = Math.abs(r1.ratio - expected) > Math.abs(r2.ratio - expected) ? 1 : 2;
+        extra += '<p>The two ' + frac('<em>L</em>', '<em>T</em>&sup2;') + ' values differ by ' + fmt(gap, 1) + '%. Row ' + far +
+                 ' is further from the expected value of about ' + fmt(expected, 2) +
+                 ' cm/s&sup2;, so check its lengths and its T first.</p>';
+      }
+    }
+    return '<div class="step"><p><strong>Step 4.</strong> Percentage error</p>' +
+      '<p class="formula">% error = ' + frac('|<em>g</em> &minus; ' + std + '|', std) + ' &times; 100</p>' +
+      '<p>= ' + frac('|' + fmt(g, 2) + ' &minus; ' + std + '|', std) + ' &times; 100</p>' +
+      '<p class="result">% error = ' + fmt(pct, 2) + ' %</p></div>' +
+      '<div class="verdict ' + cls + '"><p><strong>' + msg + '</strong></p>' + extra + '</div>';
+  }
+
+  function updateCalc() {
+    var box = document.getElementById('calcSteps');
+    var r1 = rowData[0], r2 = rowData[1];
+    if (!r1 || !r2) {
+      box.innerHTML = '<p class="muted">Fill in both rows of Table 1.2 to see the steps.</p>';
+      return;
+    }
+    var meanRatio = M.mean([r1.ratio, r2.ratio]);
+    var pi2 = Math.PI * Math.PI;
+    var g = 4 * pi2 * meanRatio;
+
+    box.innerHTML =
+      '<div class="step"><p><strong>Step 1.</strong> ' + frac('<em>L</em>', '<em>T</em>&sup2;') + ' for each row</p>' +
+      '<p class="formula">' + frac('<em>L</em>', '<em>T</em>&sup2;') + ' = ' + frac('Mean <em>L</em>', '<em>T</em>&sup2;') + '</p>' +
+      '<p>Row 1: ' + frac(fmt(r1.meanL, 2), '(' + r1.T + ')&sup2;') + ' = <strong>' + fmt(r1.ratio, 2) + '</strong> cm/s&sup2;</p>' +
+      '<p>Row 2: ' + frac(fmt(r2.meanL, 2), '(' + r2.T + ')&sup2;') + ' = <strong>' + fmt(r2.ratio, 2) + '</strong> cm/s&sup2;</p></div>' +
+
+      '<div class="step"><p><strong>Step 2.</strong> Mean ' + frac('<em>L</em>', '<em>T</em>&sup2;') + '</p>' +
+      '<p class="formula">Mean ' + frac('<em>L</em>', '<em>T</em>&sup2;') + ' = ' + frac('row 1 + row 2', '2') + '</p>' +
+      '<p>= ' + frac(fmt(r1.ratio, 2) + ' + ' + fmt(r2.ratio, 2), '2') + '</p>' +
+      '<p class="result">Mean ' + frac('<em>L</em>', '<em>T</em>&sup2;') + ' = ' + fmt(meanRatio, 2) + ' cm/s&sup2;</p></div>' +
+
+      '<div class="step"><p><strong>Step 3.</strong> Acceleration due to gravity</p>' +
+      '<p class="formula"><em>g</em> = 4&pi;&sup2; &times; ' + frac('<em>L</em>', '<em>T</em>&sup2;') + '</p>' +
+      '<p>= 4 &times; ' + fmt(pi2, 4) + ' &times; ' + fmt(meanRatio, 2) + '</p>' +
+      '<p class="result"><em>g</em> = ' + fmt(g, 2) + ' cm/s&sup2;</p></div>' +
+
+      percentStep(g, r1, r2) +
+      '<p class="muted">Full precision is used inside the calculation; only the displayed numbers are rounded, so the last digit can differ slightly if you redo it with the rounded values.</p>';
+  }
+
+  function updateRow(tr) {
+    var f = function (name) { return tr.querySelector('[data-f="' + name + '"]'); };
+    var idx = parseInt(tr.dataset.row, 10) - 1;
+    var l1 = num(f('l1').value), l2 = num(f('l2').value), T = num(f('T').value);
+    var meanCell = f('meanL'), ratioCell = f('ratio');
+    var meanL = null;
+    rowData[idx] = null;
+
+    flagInput(f('l1'), l1, D.plausible.L);
+    flagInput(f('l2'), l2, D.plausible.L);
+    flagInput(f('T'), T, D.plausible.T);
+    ratioCell.classList.remove('flag-warn', 'flag-bad');
+
+    if (l1 !== null && l2 !== null) {
+      meanL = M.mean([l1, l2]);
+      meanCell.textContent = fmt(meanL, 2);
+      meanCell.title = '(' + l1 + ' + ' + l2 + ') / 2 = ' + meanL;
+
+      var diff = Math.abs(l1 - l2) / meanL * 100;
+      var cls = diff > D.spread.lengthPairBadPercent ? 'flag-bad' :
+                diff > D.spread.lengthPairWarnPercent ? 'flag-warn' : '';
+      [f('l1'), f('l2')].forEach(function (el) {
+        if (cls && !el.classList.contains('flag-bad')) el.classList.add(cls);
+        if (cls) el.title = D.hints.lengthPair;
+      });
+    } else {
+      meanCell.textContent = '';
+      meanCell.title = '';
+    }
+
+    if (meanL !== null && T !== null && T > 0) {
+      var ratio = meanL / (T * T);
+      ratioCell.textContent = fmt(ratio, 2);
+      ratioCell.title = meanL + ' / (' + T + ')^2 = ' + ratio;
+      if (ratio < D.plausible.LbyT2.min || ratio > D.plausible.LbyT2.max) {
+        ratioCell.classList.add('flag-bad');
+        ratioCell.title += '. ' + D.hints.outOfRange;
+      }
+      rowData[idx] = { meanL: meanL, T: T, ratio: ratio };
+    } else {
+      ratioCell.textContent = '';
+      ratioCell.title = '';
+    }
+    updateCalc();
+  }
+
+  table.addEventListener('input', function (e) {
+    var tr = e.target.closest('tr');
+    if (tr && tr.dataset.row) updateRow(tr);
+  });
+})();
+</script>
+<script src="../../shared/js/config.js"></script>
+<script src="../../shared/js/extras.js"></script>
+</body>
+</html>
