@@ -6,15 +6,48 @@ Lab calculators for the Kathmandu University PHYS 101 practicals. Enter your rea
 
 > **Status:** all eight practical pages are built. The sanity checks are still being tuned with real readings.
 
-## What it does
+## Why this exists
 
-One page per practical, plus a homepage that lists them all. Each practical page has:
+In a lab practical you get one chance to take your readings. A wrong reading or a slipped formula usually shows up later, at your desk, when it is too late to repeat the measurement. This site brings that check forward: type in your readings, see every step and the percentage error straight away, and repeat a measurement while the apparatus is still in front of you.
 
-- the theory and the procedure
-- tables for your readings, with the standard and constant values already filled in
-- automatic calculation with every step shown (formula, substituted values, result)
-- error calculation against the standard value
-- a sanity check that says when a result looks wrong
+It also shows the working, not only the answer. Each step lists the formula, the values put into it and the result, so you can follow the method and write it up in your own words.
+
+## Features
+
+- **One page per practical**, plus a homepage that lists all eight.
+- **Theory and procedure** on every page.
+- **Reading tables** with the standard and constant values already filled in.
+- **Automatic calculation with every step shown**: formula, substituted values, result.
+- **Error calculation** against the standard value, as a percentage.
+- **A sanity check** that says when a result looks wrong.
+- **Full precision inside, rounded for display.**
+- **Nothing to install and no account.** It is a static site that works in a browser.
+
+## Install
+
+There is nothing to install. Open the live site in any modern browser:
+https://ku-physics-helper.rajaneeshacharya72.workers.dev
+
+To run your own copy, for example to use it offline:
+
+1. Download the repository (**Code**, then **Download ZIP**, and unzip it) or clone it:
+   ```
+   git clone https://github.com/rajaneeshacharya321/ku-physics-practical-helper.git
+   ```
+2. Open `index.html` in a browser, or serve the folder so every page loads the same way it does online:
+   ```
+   python -m http.server 8000
+   ```
+   then visit <http://localhost:8000>.
+
+## How to use
+
+1. Open the homepage and choose your practical from the list.
+2. Read the theory and procedure, then take your readings in the lab as usual.
+3. Type your readings into the table. The standard and constant values are already there.
+4. Read the calculation. Every step shows the formula, the values substituted into it and the result.
+5. Check the percentage error against the standard value. If the sanity check flags a result, recheck your readings, and repeat the measurement if you still can, before you leave the lab.
+6. Use the steps to write up your practical file in your own words.
 
 ## Practicals
 
@@ -33,16 +66,6 @@ One page per practical, plus a homepage that lists them all. Each practical page
 - A static site, so nothing needs a server to calculate. It is hosted as static files on Cloudflare.
 - Calculations keep full precision internally and round only for display.
 - Shared code lives in `shared/` (styles, maths, graphing); each practical lives in its own folder under `practicals/` and only describes its own formulas and tables.
-
-## Run it locally
-
-Open `index.html` in a browser, or serve the folder:
-
-```
-python -m http.server 8000
-```
-
-then visit <http://localhost:8000>.
 
 ## A note on use
 
