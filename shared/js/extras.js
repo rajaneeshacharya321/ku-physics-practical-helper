@@ -262,9 +262,11 @@
         'background:#143f82;color:#fff;border-radius:10px;font-size:.95rem;box-shadow:0 4px 18px rgba(0,0,0,.25);z-index:9999}' +
       '.share-note{margin:10px 0;padding:10px 14px;background:#fdf6e3;border:1px solid #e0c36a;border-left:5px solid #c98a00;' +
         'border-radius:10px;font-size:.95rem}' +
-      '.share-fab{position:fixed;right:14px;bottom:112px;z-index:7;padding:10px 16px;border:0;border-radius:999px;' +
-        'background:#143f82;color:#fff;font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}' +
-      '.share-fab:hover,.share-fab:focus-visible{background:#1d56ad;outline:2px solid #fff;outline-offset:-4px}' +
+      '.share-fab{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:50;width:56px;height:56px;padding:0;border:2px solid #fff;border-radius:50%;' +
+        'display:flex;align-items:center;justify-content:center;background:#143f82;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:transform .15s,background .15s}' +
+      '.share-fab svg{width:30px;height:30px}' +
+      '.share-fab:hover{background:#1d56ad;transform:scale(1.08)}' +
+      '.share-fab:focus-visible{outline:3px solid #f0b429;outline-offset:2px}' +
       '@media print{.share-fab{display:none!important}}';
     document.head.appendChild(s);
   }
@@ -310,7 +312,7 @@
     fab.className = 'share-fab no-print';
     fab.title = 'Copy a link that opens this page with all your readings filled in';
     fab.setAttribute('aria-label', 'Share link with my readings');
-    fab.textContent = '\uD83D\uDD17 Share my readings';
+    fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>';
     fab.addEventListener('click', function () { share(title); });
     document.body.appendChild(fab);
     // opened from a shared link: fill the boxes and say so
