@@ -166,3 +166,161 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+/*
+ * 5. SHARE LINK (practical pages): "Share link with my readings" copies (or, on a phone, shares) a link that
+ *    carries every box the student has filled in. Opening the link fills the same boxes and the page
+ *    recalculates, so the graph, steps and result appear exactly as they were. Nothing is uploaded: the
+ *    readings live in the part of the link after "#", which the browser never sends to any server.
+ *    Only boxes that differ from the page's own starting values are stored, so links stay short.
+ */
+(function () {
+  'use strict';
+  var PARAM = 'share=';
+
+  // every box the student can change, in page order
+  function fields() {
+    var main = document.querySelector('main');
+    if (!main) return [];
+    return [].filter.call(main.querySelectorAll('input, select, textarea'), function (f) {
+      var t = (f.type || '').toLowerCase();
+      return !(t === 'button' || t === 'submit' || t === 'reset' || t === 'file' || t === 'image' || t === 'hidden') &&
+        !f.disabled && !f.readOnly;
+    });
+  }
+  // boxes with an id are stored by id; the table boxes without one by their position on the page
+  function keyOf(f, i) { return f.id ? f.id : '#' + i; }
+  function selectDefault(f) {
+    var o = [].filter.call(f.options, function (x) { return x.defaultSelected; })[0] || f.options[0];
+    return o ? o.value : '';
+  }
+
+  function collect() {
+    var out = {}, n = 0;
+    fields().forEach(function (f, i) {
+      var t = (f.type || '').toLowerCase();
+      if (t === 'checkbox' || t === 'radio') {
+        if (f.checked !== f.defaultChecked) { out[keyOf(f, i)] = f.checked; n++; }
+      } else if (f.tagName === 'SELECT') {
+        if (f.value !== selectDefault(f)) { out[keyOf(f, i)] = f.value; n++; }
+      } else if (f.value !== f.defaultValue) {
+        out[keyOf(f, i)] = f.value; n++;
+      }
+    });
+    return { data: out, count: n };
+  }
+
+  function enc(o) {
+    return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function dec(s) {
+    s = s.replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    return JSON.parse(decodeURIComponent(escape(atob(s))));
+  }
+
+  function fire(f) {
+    f.dispatchEvent(new Event('input', { bubbles: true }));
+    f.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  // fill the boxes from a shared link; returns how many boxes were filled
+  function restore() {
+    var h = location.hash.replace(/^#/, '');
+    if (h.indexOf(PARAM) !== 0) return 0;
+    var data;
+    try { data = dec(h.slice(PARAM.length)); } catch (e) { return 0; }
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return 0;
+    var applied = 0;
+    fields().forEach(function (f, i) {
+      var k = keyOf(f, i);
+      if (!Object.prototype.hasOwnProperty.call(data, k)) return;
+      var v = data[k], t = (f.type || '').toLowerCase();
+      if (t === 'checkbox' || t === 'radio') {
+        if (typeof v !== 'boolean') return;
+        f.checked = v;
+      } else if (f.tagName === 'SELECT') {
+        if (!([].some.call(f.options, function (o) { return o.value === String(v); }))) return;
+        f.value = String(v);
+      } else {
+        if (typeof v !== 'string' && typeof v !== 'number') return;
+        f.value = String(v).slice(0, 200);   // only ever put into a box as text, never as HTML
+      }
+      fire(f);
+      applied++;
+    });
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* keep the hash */ }
+    return applied;
+  }
+
+  function addStyle() {
+    if (document.getElementById('share-style')) return;
+    var s = document.createElement('style');
+    s.id = 'share-style';
+    s.textContent =
+      '.share-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:92vw;padding:10px 16px;' +
+        'background:#143f82;color:#fff;border-radius:10px;font-size:.95rem;box-shadow:0 4px 18px rgba(0,0,0,.25);z-index:9999}' +
+      '.share-note{margin:10px 0;padding:10px 14px;background:#fdf6e3;border:1px solid #e0c36a;border-left:5px solid #c98a00;' +
+        'border-radius:10px;font-size:.95rem}';
+    document.head.appendChild(s);
+  }
+  var toastTimer;
+  function toast(msg) {
+    addStyle();
+    var t = document.querySelector('.share-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'share-toast no-print'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.style.display = 'none'; }, 5000);
+  }
+
+  function share(title) {
+    var c = collect();
+    var url = location.href.split('#')[0] + '#' + PARAM + enc(c.data);
+    var note = c.count
+      ? 'Link copied. Anyone who opens it sees your readings and the same graph.'
+      : 'Link copied. Nothing is entered yet, so it opens the empty page.';
+    function copy() {
+      function fallback() { window.prompt('Copy this link and send it:', url); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { toast(note); }, fallback);
+      } else { fallback(); }
+    }
+    var phone = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (phone && navigator.share) {
+      navigator.share({ title: title, text: 'My readings on KU Physics Practical Helper', url: url })
+        .catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
+    } else { copy(); }
+  }
+
+  function go() {
+    var main = document.querySelector('main');
+    if (!main || main.querySelector('.practical-list')) return;   // practical pages only, not the homepage
+    var h1 = main.querySelector('h1');
+    var title = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : document.title;
+    // a share button next to each "Download this page as PDF" button
+    [].forEach.call(document.querySelectorAll('.dl-bar'), function (bar) {
+      var first = bar.querySelector('button');
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn'; b.textContent = 'Share link with my readings';
+      b.addEventListener('click', function () { share(title); });
+      if (first) bar.insertBefore(b, first.nextSibling); else bar.insertBefore(b, bar.firstChild);
+    });
+    // opened from a shared link: fill the boxes and say so
+    var n = restore();
+    if (n) {
+      addStyle();
+      var box = document.createElement('div');
+      box.className = 'share-note no-print';
+      box.textContent = 'You opened a shared link, so the readings below were filled in for you (' + n + ' boxes). You can change any of them. Your changes stay on your device unless you share a new link.';
+      var bar0 = main.querySelector('.dl-bar');
+      if (bar0 && bar0.parentNode) bar0.parentNode.insertBefore(box, bar0.nextSibling);
+      else if (h1) h1.parentNode.insertBefore(box, h1.nextSibling);
+      else main.insertBefore(box, main.firstChild);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+  else go();
+})();
