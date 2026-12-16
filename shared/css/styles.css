@@ -262,84 +262,23 @@ section[id] { scroll-margin-top: 64px; }
 .test-bar { background: #fff7e0; border: 1px dashed var(--warn); border-radius: 8px; padding: 8px 10px; }
 .test-bar .btn { margin: 2px 4px 2px 0; }
 
-
-/* Campaign banner, download bar and print cover (shared/js/extras.js). Remove with that file. */
-.vote-banner { margin: 14px 0; padding: 12px 16px; border-radius: 10px; background: linear-gradient(90deg, #fff3d6, #ffe7a8); border: 1px solid #e3b244; border-left: 6px solid #d98200; color: #3b2a00; }
-.vote-banner strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
-.vote-banner p { margin: 0; }
-.vote-banner-small { margin: 18px 0 8px; padding: 8px 14px; font-size: .95rem; }
+/* Download bar and print cover (shared/js/extras.js) */
 .dl-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 10px 0; }
 .dl-bar .muted { margin: 0; font-size: .9rem; flex: 1 1 260px; }
 .print-cover { display: none; }
 @media print {
-  .vote-banner, .dl-bar, .test-bar { display: none !important; }
+  .dl-bar, .test-bar { display: none !important; }
   .print-cover { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 235mm; text-align: center; gap: 22px; page-break-after: always; break-after: page; }
   .print-cover .pc-site { font-size: 14pt; letter-spacing: .08em; text-transform: uppercase; color: #143f82; }
   .print-cover .pc-title { font-size: 22pt; font-weight: 700; line-height: 1.25; max-width: 150mm; }
   .print-cover .pc-note { font-size: 11pt; color: #444; }
-  .print-cover .pc-vote { border: 2px solid #d98200; border-radius: 10px; padding: 16px 20px; max-width: 150mm; background: #fff7e0; }
-  .print-cover .pc-vote-head { font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
-  .print-cover .pc-vote p { margin: 0; font-size: 12pt; line-height: 1.45; }
-  .print-cover .pc-foot { font-size: 10pt; color: #555; margin-top: 10px; }
 }
 
-
-/* Download page (shared/js/extras.js): compact download bar on top, vote poster on the rest of the screen. Remove with that file. */
-.dl-page { position: fixed; inset: 0; z-index: 1000; overflow-y: auto; display: flex; flex-direction: column; background: #0b2a5e; color: #fff; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
-.dl-close { position: absolute; top: 10px; right: 12px; z-index: 3; background: #eef2f9; color: #143f82; border: 1px solid #c5d1e6; border-radius: 999px; padding: 6px 14px; font-size: .88rem; font-weight: 600; cursor: pointer; }
-.dl-close:hover { background: #dfe8f7; }
-.dl-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 52px 18px 14px; background: #fff; color: #10233f; border-bottom: 5px solid #ffc933; }
-.dl-top-info { flex: 1 1 220px; min-width: 0; }
-.dl-top-title { font-size: 1.2rem; font-weight: 800; }
-.dl-top-sub { font-size: .85rem; color: #51607a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dl-go { background: #143f82; color: #fff; border: 0; border-radius: 10px; padding: 12px 22px; font-size: 1.05rem; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 #0b2a5e; }
-.dl-go:hover { background: #1f5fbf; }
-.dl-go:focus-visible, .dl-share:focus-visible, .dl-close:focus-visible { outline: 3px solid #ffc933; outline-offset: 2px; }
-.dl-hint { flex: 1 1 100%; font-size: .82rem; color: #51607a; }
-.dl-poster { position: relative; flex: 1 0 auto; overflow: hidden;
-  background: radial-gradient(circle at 18% 12%, #1f5fbf 0, transparent 46%), radial-gradient(circle at 88% 78%, #6a1b9a 0, transparent 42%), linear-gradient(160deg, #0b2a5e, #143f82 60%, #0b2a5e); }
-.dl-poster::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.09) 1.5px, transparent 1.6px); background-size: 22px 22px; pointer-events: none; }
-.dl-ticker { position: relative; margin: 18px -10px 0; padding: 9px 0; overflow: hidden; background: #ffc933; color: #10233f; font-weight: 800; font-size: .95rem; letter-spacing: .14em; transform: rotate(-2deg); box-shadow: 0 4px 0 rgba(0,0,0,.25); }
-.dl-ticker-track { display: inline-block; white-space: nowrap; animation: dl-run 32s linear infinite; }
-@keyframes dl-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.dl-stage { position: relative; max-width: 900px; margin: 0 auto; padding: 14px 18px 40px; text-align: center; }
-.dl-vote { font-family: Impact, "Arial Black", "Segoe UI Black", system-ui, sans-serif; font-weight: 900; font-size: clamp(4.5rem, 24vw, 13rem); line-height: .95; letter-spacing: .02em; color: #ffc933;
-  transform: rotate(-7deg) skewX(-8deg); text-shadow: 5px 5px 0 #b3261e, 10px 10px 0 rgba(0,0,0,.35); margin: 10px 0 0; animation: dl-pulse 2.4s ease-in-out infinite; }
-@keyframes dl-pulse { 0%, 100% { transform: rotate(-7deg) skewX(-8deg) scale(1); } 50% { transform: rotate(-7deg) skewX(-8deg) scale(1.05); } }
-.dl-name { display: inline-block; font-family: Impact, "Arial Black", "Segoe UI Black", system-ui, sans-serif; font-size: clamp(1.9rem, 8vw, 4.2rem); line-height: 1.1; text-transform: uppercase; letter-spacing: .04em; color: #fff; background: #b3261e; padding: 4px 18px; transform: rotate(-3deg); box-shadow: 6px 6px 0 #ffc933; margin: 16px 0 8px; }
-.dl-club { font-size: clamp(1rem, 3.4vw, 1.6rem); font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #ffc933; transform: rotate(-2deg); margin-bottom: 14px; }
-.dl-pitch { font-size: clamp(1rem, 2.6vw, 1.25rem); line-height: 1.55; max-width: 40em; margin: 14px auto; color: #e8eefb; }
-.dl-points { list-style: none; padding: 0; margin: 18px auto; max-width: 38em; text-align: left; }
-.dl-points li { position: relative; padding: 10px 14px 10px 46px; margin: 10px 0; background: rgba(255,255,255,.1); border-left: 5px solid #ffc933; border-radius: 8px; font-size: 1rem; }
-.dl-points li:nth-child(odd) { transform: rotate(-.6deg); }
-.dl-points li:nth-child(even) { transform: rotate(.6deg); }
-.dl-points li::before { content: "\2714"; position: absolute; left: 14px; top: 8px; color: #ffc933; font-size: 1.25rem; }
-.dl-share { margin-top: 10px; background: transparent; border: 2px solid #ffc933; color: #ffc933; font-weight: 800; letter-spacing: .06em; padding: 10px 22px; border-radius: 999px; cursor: pointer; }
-.dl-share:hover { background: #ffc933; color: #10233f; }
-@media (prefers-reduced-motion: reduce) { .dl-vote, .dl-ticker-track { animation: none; } }
-@media print {
-  .dl-page { display: none !important; }
-  .print-cover .pc-big { font: 900 40pt Impact, "Arial Black", "Segoe UI Black", sans-serif; color: #143f82; transform: rotate(-4deg); line-height: 1.05; text-shadow: 3px 3px 0 #ffc933; max-width: 160mm; }
-  .print-cover .pc-vote, .print-cover .pc-big { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-}
-
-
-/* Small additions (2026-12-03, second version): plain and quiet. Remove this block with the matching parts of extras.js. */
 /* PDF button that stays on screen (practical pages), above the Top button */
 .fab-pdf { position: fixed; right: 14px; bottom: 62px; z-index: 6; padding: 9px 14px; font-size: .9rem; font-weight: 700; color: var(--accent-dark); background: #fff; border: 1.5px solid var(--accent); border-radius: 999px; box-shadow: 0 2px 8px rgba(20, 63, 130, 0.3); cursor: pointer; }
 .fab-pdf:hover { background: var(--accent-soft); }
 body.typing .fab-pdf, body.typing .to-top { display: none; }
-/* small vote notes in the free gaps left and right of the page, wide desktop screens only */
-.side-ad { display: none; }
-@media (min-width: 1480px) {
-  .side-ad { display: block; position: fixed; top: 140px; width: min(190px, calc((100vw - 1120px) / 2 - 36px)); padding: 10px 12px; font-size: .88rem; line-height: 1.4; color: #3b2a00; background: #fff3d6; border: 1px solid #e3b244; border-radius: 10px; }
-  .side-ad.left { left: 16px; }
-  .side-ad.right { right: 16px; }
-  .side-ad strong { display: block; margin-bottom: 4px; }
-}
-/* phones: the top vote box shows only its headline */
-@media (max-width: 600px) { .vote-banner:not(.vote-banner-small) p { display: none; } .vote-banner { padding: 8px 12px; margin: 10px 0; } }
-@media print { .fab-pdf, .side-ad { display: none !important; } }
+@media print { .fab-pdf { display: none !important; } }
 
 /* Figures: YOUR graph (drawn from your readings) versus an EXAMPLE figure from the manual */
 .fig-badge { display: inline-block; margin: 0 0 8px; padding: 3px 12px; font-size: .78rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; }

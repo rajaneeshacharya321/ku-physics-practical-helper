@@ -1,54 +1,19 @@
 /*
  * EXTRAS (shared): runs on the homepage and on every practical page.
- *  1. Vote request banner (top and bottom of the page), text from shared/js/config.js.
- *  2. "Download this page as PDF" bar on the practical pages (under the title and again at the end of the
- *     page), plus a small PDF button that stays on screen. The button opens a full-screen
- *     DOWNLOAD PAGE (an overlay on the same page, so the readings the student typed are not lost):
- *     a compact bar with the Download PDF button, and the rest of the screen is the vote poster.
- *     The Download button then opens the browser's print window, where the student chooses
- *     "Save as PDF" (works offline, nothing is uploaded). If showCampaign is false there is no
- *     overlay and the button goes straight to the print window.
- *  3. A cover page that appears only in the printed / PDF copy: site name, practical title,
- *     date, and the vote request as the first thing on page 1.
- *  4. Two small vote notes in the free gaps left and right of the page on wide desktop screens (1480 px+).
- *  5. Enter / the keyboard "Next" key moves to the next reading box (practical pages).
- *
- * HIDE the vote request everywhere: set showCampaign to false in shared/js/config.js.
- * REMOVE FOR GOOD: delete this file, its <script> tags (and the config.js tag if nothing else
- * needs it) at the end of index.html and each practical's index.html, and the blocks
- * "Campaign banner, download bar and print cover", "Download page" and "Small additions" at the end of
- * shared/css/styles.css.
+ *  1. "Download this page as PDF" bar on the practical pages (under the title and again at the end of the
+ *     page), plus a small PDF button that stays on screen. Each opens the browser's print window, where
+ *     the student chooses "Save as PDF" (works offline, nothing is uploaded).
+ *  2. A cover page that appears only in the printed / PDF copy: site name, practical title and date.
+ *  3. Enter / the keyboard "Next" key moves to the next reading box (practical pages).
  */
 (function () {
   'use strict';
-
-  var cfg = window.PHYS_CONFIG || {};
-  var showCampaign = cfg.showCampaign !== false;
-  var c = cfg.campaign || {};
-  var NAME = c.name || 'Rajaneesh Acharya';
-  var HEADLINE = c.headline || 'Found this useful? Vote ' + NAME + ' in the KUCEC club elections.';
-  var TEXT = c.text || ('This helper was built by ' + NAME + ', a Kathmandu University student, to make physics practicals ' +
-    'faster and less stressful. He is standing in the KUCEC club elections. If it saved you time in the lab, ' +
-    'please give him your vote, so he can keep building free tools like this for everyone.');
-  var SHORT = c.short || ('Please vote ' + NAME + ' in the KUCEC club elections, so more tools like this keep coming.');
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
     if (text !== undefined) e.textContent = text;
     return e;
-  }
-
-  function banner(compact) {
-    var b = el('aside', 'vote-banner' + (compact ? ' vote-banner-small' : ''));
-    b.setAttribute('aria-label', 'Request for votes');
-    if (compact) {
-      b.appendChild(el('p', '', SHORT));
-    } else {
-      b.appendChild(el('strong', '', HEADLINE));
-      b.appendChild(el('p', '', TEXT));
-    }
-    return b;
   }
 
   function go() {
@@ -74,117 +39,25 @@
       setTimeout(function () { document.title = old; }, 1500);
     }
 
-    // ---- the download page (overlay) ----
-    var overlay = null, keyHandler = null, oldOverflow = '';
-    function closeDownloadPage() {
-      if (!overlay) return;
-      document.body.removeChild(overlay);
-      overlay = null;
-      document.body.style.overflow = oldOverflow;
-      document.removeEventListener('keydown', keyHandler);
-    }
-    function openDownloadPage() {
-      if (overlay) return;
-      overlay = el('div', 'dl-page');
-      overlay.setAttribute('role', 'dialog');
-      overlay.setAttribute('aria-modal', 'true');
-      overlay.setAttribute('aria-label', 'Download and vote request');
-
-      var close = el('button', 'dl-close', '\u2190 Back to the practical');
-      close.type = 'button';
-      close.addEventListener('click', closeDownloadPage);
-
-      var bar = el('div', 'dl-top');
-      var info = el('div', 'dl-top-info');
-      info.appendChild(el('div', 'dl-top-title', 'Your PDF is ready'));
-      info.appendChild(el('div', 'dl-top-sub', pageTitle));
-      var go2 = el('button', 'dl-go', '\u2B07  Download PDF');
-      go2.type = 'button';
-      go2.addEventListener('click', doPrint);
-      var hint = el('div', 'dl-hint', 'In the window that opens, choose \u201CSave as PDF\u201D as the printer. Your readings and every calculation step are included.');
-      bar.appendChild(info);
-      bar.appendChild(go2);
-      bar.appendChild(hint);
-
-      var poster = el('div', 'dl-poster');
-      var ticker = el('div', 'dl-ticker');
-      var track = el('div', 'dl-ticker-track');
-      var unit = '\u2605 VOTE ' + NAME.toUpperCase() + ' \u2605 KUCEC CLUB ELECTIONS ';
-      track.textContent = unit + unit + unit + unit + unit + unit;
-      ticker.appendChild(track);
-      poster.appendChild(ticker);
-
-      var stage = el('div', 'dl-stage');
-      stage.appendChild(el('div', 'dl-vote', 'VOTE'));
-      stage.appendChild(el('div', 'dl-name', NAME));
-      stage.appendChild(el('div', 'dl-club', 'for the KUCEC club elections'));
-      stage.appendChild(el('p', 'dl-pitch', TEXT));
-      var pts = el('ul', 'dl-points');
-      ['Built by a student, for students: theory, tables and every calculation step in one place.',
-       'Free to use, works offline, no sign-up.',
-       'Your vote helps more tools like this get built.'].forEach(function (t) {
-        pts.appendChild(el('li', '', t));
-      });
-      stage.appendChild(pts);
-
-      var share = el('button', 'dl-share', 'Tell a friend');
-      share.type = 'button';
-      share.addEventListener('click', function () {
-        var msg = SHORT + (location.protocol.indexOf('http') === 0 ? ' ' + location.origin : '');
-        if (navigator.share) {
-          navigator.share({ title: 'KU Physics Practical Helper', text: msg }).catch(function () {});
-        } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(msg).then(function () { share.textContent = 'Message copied, paste it to a friend'; });
-        }
-      });
-      stage.appendChild(share);
-      poster.appendChild(stage);
-
-      overlay.appendChild(close);
-      overlay.appendChild(bar);
-      overlay.appendChild(poster);
-      oldOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-      document.body.appendChild(overlay);
-      keyHandler = function (e) { if (e.key === 'Escape') closeDownloadPage(); };
-      document.addEventListener('keydown', keyHandler);
-      go2.focus();
-    }
-    function requestDownload() {
-      if (showCampaign) openDownloadPage(); else doPrint();
-    }
-
-    // 1. top banner
-    if (showCampaign) putTop(banner(false));
-
-    // 2. download bar (practical pages only)
+    // 1. download bar (practical pages only)
     if (!isHome && h1) {
       var dl = el('div', 'dl-bar no-print');
       var btn = el('button', 'btn', 'Download this page as PDF');
       btn.type = 'button';
-      btn.addEventListener('click', requestDownload);
+      btn.addEventListener('click', doPrint);
       dl.appendChild(btn);
       dl.appendChild(el('span', 'muted', 'Choose "Save as PDF" in the print window. Enter your readings first and they are included, with every calculation step. Works offline.'));
       putTop(dl);
     }
 
-    // 3. cover page, shown only when printing or saving as PDF
+    // 2. cover page, shown only when printing or saving as PDF
     var cover = el('section', 'print-cover');
     cover.appendChild(el('div', 'pc-site', 'KU Physics Practical Helper'));
     cover.appendChild(el('div', 'pc-title', pageTitle));
     cover.appendChild(el('div', 'pc-note', 'Offline copy printed from the website on ' + new Date().toLocaleDateString() + '.'));
-    if (showCampaign) {
-      cover.appendChild(el('div', 'pc-big', 'VOTE ' + NAME.toUpperCase()));
-      var box = el('div', 'pc-vote');
-      box.appendChild(el('div', 'pc-vote-head', HEADLINE));
-      box.appendChild(el('p', '', TEXT));
-      cover.appendChild(box);
-    }
-    cover.appendChild(el('div', 'pc-foot', 'Made by ' + NAME + ', Kathmandu University.'));
     main.insertBefore(cover, main.firstChild);
 
-    // bottom: on practical pages a second download button, then the compact vote banner,
-    // both above the back-to-top button if there is one
+    // bottom: on practical pages a second download button, placed above the back-to-top button if there is one
     var top = main.querySelector('.to-top');
     function putEnd(node) {
       if (top) main.insertBefore(node, top);
@@ -194,7 +67,7 @@
       var dl2 = el('div', 'dl-bar no-print');
       var btn2 = el('button', 'btn', 'Download this page as PDF');
       btn2.type = 'button';
-      btn2.addEventListener('click', requestDownload);
+      btn2.addEventListener('click', doPrint);
       dl2.appendChild(btn2);
       dl2.appendChild(el('span', 'muted', 'Finished? Save the whole page, with your readings and every step, as a PDF.'));
       putEnd(dl2);
@@ -203,26 +76,11 @@
       var fab = el('button', 'fab-pdf no-print', '\u2B07 PDF');
       fab.type = 'button';
       fab.setAttribute('aria-label', 'Download this page as PDF');
-      fab.addEventListener('click', requestDownload);
+      fab.addEventListener('click', doPrint);
       document.body.appendChild(fab);
     }
-    if (showCampaign) putEnd(banner(true));
 
-    // 4. small vote notes in the free gaps at the sides (wide desktop screens only, see styles.css)
-    if (showCampaign) {
-      var left = el('aside', 'side-ad left no-print');
-      left.setAttribute('aria-label', 'Request for votes');
-      left.appendChild(el('strong', '', 'Vote ' + NAME));
-      left.appendChild(el('span', '', 'KUCEC club elections.'));
-      var right = el('aside', 'side-ad right no-print');
-      right.setAttribute('aria-label', 'Request for votes');
-      right.appendChild(el('strong', '', 'Built by a student, for students'));
-      right.appendChild(el('span', '', 'Free and offline. Your vote keeps new tools coming.'));
-      document.body.appendChild(left);
-      document.body.appendChild(right);
-    }
-
-    // 5. Enter / "Next" moves to the next reading box; the PDF and Top buttons hide while typing on a phone
+    // 3. Enter / "Next" moves to the next reading box; the PDF and Top buttons hide while typing on a phone
     var fieldSel = 'input.num, input[type="number"]';
     [].forEach.call(document.querySelectorAll(fieldSel), function (i) { i.setAttribute('enterkeyhint', 'next'); });
     document.addEventListener('keydown', function (e) {
@@ -257,7 +115,7 @@
 })();
 
 /*
- * 6. Safety net for numbers: any "1.2e-5" that a page prints as text or hover text is shown as
+ * 4. Safety net for numbers: any "1.2e-5" that a page prints as text or hover text is shown as
  *    "1.2 × 10⁻⁵" instead. Typed values inside input boxes are never touched.
  */
 (function () {

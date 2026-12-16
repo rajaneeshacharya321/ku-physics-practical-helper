@@ -5,20 +5,9 @@
  * showTestTools: the "Load example readings" bars (Fill / Clear buttons, shared/js/testtools.js).
  *   Set to false to hide them on every page. They are kept on purpose as a feature (owner decision 2026-12-03);
  *   the bar says on screen that the numbers are examples, not real measurements.
- * showCampaign: the "please vote" banners on every page and on the first page of a downloaded PDF
- *   (shared/js/extras.js). Set to false to hide them everywhere. The wording is below, change it freely.
  */
 window.PHYS_CONFIG = {
-  showTestTools: true,
-  showCampaign: true,
-  campaign: {
-    name: 'Rajaneesh Acharya',
-    headline: 'Found this useful? Vote Rajaneesh Acharya in the KUCEC club elections.',
-    text: 'This helper was built by Rajaneesh Acharya, a Kathmandu University student, to make physics practicals ' +
-          'faster and less stressful. He is standing in the KUCEC club elections. If it saved you time in the lab, ' +
-          'please give him your vote, so he can keep building free tools like this for everyone.',
-    short: 'Please vote Rajaneesh Acharya in the KUCEC club elections, so more tools like this keep coming.'
-  }
+  showTestTools: true
 };
 
 /*
