@@ -58,6 +58,19 @@
     return d;
   }
 
+  // the original curve (Catmull-Rom as cubic Bezier pieces), used for "Data graph"
+  function original(p) {
+    var f = function (v) { return v.toFixed(1); };
+    var d = 'M' + f(p[0][0]) + ' ' + f(p[0][1]);
+    for (var i = 0; i < p.length - 1; i++) {
+      var p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+      d += ' C' + f(p1[0] + (p2[0] - p0[0]) / 6) + ' ' + f(p1[1] + (p2[1] - p0[1]) / 6) +
+           ' ' + f(p2[0] - (p3[0] - p1[0]) / 6) + ' ' + f(p2[1] - (p3[1] - p1[1]) / 6) +
+           ' ' + f(p2[0]) + ' ' + f(p2[1]);
+    }
+    return d;
+  }
+
   function draw() {
     var A = readSide('tableA'), B = readSide('tableB');
     var all = A.concat(B);
@@ -121,7 +134,7 @@
       var side = pair2[0], pts = pair2[1];
       var sc = pts.map(function (q) { return [X(side, q.d), Y(q.T)]; });
       if (sc.length > 1) {
-        s += '<path d="' + CurveSmooth.path(sc) + '" fill="none" stroke="' + COL[side] + '" stroke-width="2"/>';
+        s += '<path d="' + (CurveSmooth.mode() === 'data' ? original(sc) : CurveSmooth.path(sc)) + '" fill="none" stroke="' + COL[side] + '" stroke-width="2"/>';
       }
       sc.forEach(function (c) {
         s += side === 'A'
@@ -142,7 +155,7 @@
     host.innerHTML = s;
   }
 
-  CurveSmooth.controls(host, draw);
+  CurveSmooth.controls(host, draw, 'The original curve through your readings.');
   pair.addEventListener('input', draw);
   window.addEventListener('resize', draw);
   draw();

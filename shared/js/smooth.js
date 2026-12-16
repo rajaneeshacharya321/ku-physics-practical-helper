@@ -104,7 +104,7 @@
     return null;
   }
 
-  function controls(before, redraw) {
+  function controls(before, redraw, dataNote) {
     if (!before) return;
     var box = document.createElement('div');
     box.className = 'no-print curve-modes';
@@ -132,12 +132,12 @@
         b.setAttribute('aria-pressed', on);
       });
       note.textContent = mode === 'data'
-        ? 'Straight lines from each reading to the next, exactly as entered.'
+        ? (dataNote || 'Straight lines from each reading to the next, exactly as entered.')
         : 'A smooth curve that still touches every dot. Your dots, readings and table results do not change.';
     }
     paint();
     before.parentNode.insertBefore(box, before);
   }
 
-  window.CurveSmooth = { path: path, xAtY: xAtY, controls: controls };
+  window.CurveSmooth = { path: path, xAtY: xAtY, controls: controls, mode: function () { return mode; } };
 })();
