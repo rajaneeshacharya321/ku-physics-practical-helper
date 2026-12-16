@@ -261,7 +261,11 @@
       '.share-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:92vw;padding:10px 16px;' +
         'background:#143f82;color:#fff;border-radius:10px;font-size:.95rem;box-shadow:0 4px 18px rgba(0,0,0,.25);z-index:9999}' +
       '.share-note{margin:10px 0;padding:10px 14px;background:#fdf6e3;border:1px solid #e0c36a;border-left:5px solid #c98a00;' +
-        'border-radius:10px;font-size:.95rem}';
+        'border-radius:10px;font-size:.95rem}' +
+      '.share-fab{position:fixed;right:16px;bottom:72px;z-index:9998;padding:10px 16px;border:0;border-radius:999px;' +
+        'background:#143f82;color:#fff;font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}' +
+      '.share-fab:hover,.share-fab:focus-visible{background:#1d56ad;outline:2px solid #fff;outline-offset:-4px}' +
+      '@media print{.share-fab{display:none!important}}';
     document.head.appendChild(s);
   }
   var toastTimer;
@@ -299,14 +303,16 @@
     if (!main || main.querySelector('.practical-list')) return;   // practical pages only, not the homepage
     var h1 = main.querySelector('h1');
     var title = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : document.title;
-    // a share button next to each "Download this page as PDF" button
-    [].forEach.call(document.querySelectorAll('.dl-bar'), function (bar) {
-      var first = bar.querySelector('button');
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'btn'; b.textContent = 'Share link with my readings';
-      b.addEventListener('click', function () { share(title); });
-      if (first) bar.insertBefore(b, first.nextSibling); else bar.insertBefore(b, bar.firstChild);
-    });
+    // one share button fixed on screen, so it stays visible however far the student scrolls
+    addStyle();
+    var fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'share-fab no-print';
+    fab.title = 'Copy a link that opens this page with all your readings filled in';
+    fab.setAttribute('aria-label', 'Share link with my readings');
+    fab.textContent = '\uD83D\uDD17 Share my readings';
+    fab.addEventListener('click', function () { share(title); });
+    document.body.appendChild(fab);
     // opened from a shared link: fill the boxes and say so
     var n = restore();
     if (n) {
