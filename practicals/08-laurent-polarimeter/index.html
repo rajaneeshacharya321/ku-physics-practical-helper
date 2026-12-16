@@ -142,8 +142,8 @@
 
   <section class="card" id="calculation">
     <h2>Calculation</h2>
-    <p>Mean <span class="frac"><span>&theta;</span><span><em>C</em></span></span> = &hellip;&hellip;&hellip; deg.gm<sup>-1</sup> cc</p>
-    <p>&there4; Specific rotation, <em>S</em> = <span class="frac"><span>&theta;</span><span><em>L C</em></span></span> =</p>
+    <p>Mean <span class="frac"><span>&theta;</span><span><em>C</em></span></span> = <strong class="calc" id="meanTc">&hellip;</strong> deg.gm<sup>-1</sup> cc</p>
+    <p>&there4; Specific rotation, <em>S</em> = <span class="frac"><span>&theta;</span><span><em>L C</em></span></span> = <strong class="calc" id="calcS">&hellip;</strong> deg.dm<sup>-1</sup> gm<sup>-1</sup> cc</p>
     <div id="calcBox"><p class="muted">Fill in Table 8.1 (the zero reading and the four solutions) and the length of the tube <em>L</em> to see every step here.</p></div>
   </section>
 
@@ -223,6 +223,7 @@
   function compute(rows, L) {
     var box = $('calcBox'), pbox = $('pctBox');
     var need = CONC.length - 1;
+    $('meanTc').textContent = '\u2026'; $('calcS').textContent = '\u2026';
     $('resS').textContent = '\u2026'; $('resErr').textContent = '\u2026'; pbox.innerHTML = '';
     if (rows.length < need) {
       box.innerHTML = '<p class="muted">Fill in Table 8.1 (the zero reading and the four solutions) and the length of the tube <em>L</em> to see every step here. Rows done so far: ' + rows.length + ' of ' + need + '.</p>';
@@ -231,6 +232,7 @@
     var i, sum = 0, parts = [];
     for (i = 0; i < rows.length; i++) { sum += rows[i].tc; parts.push(f2(rows[i].tc)); }
     var mean = sum / rows.length;
+    $('meanTc').textContent = f2(mean);
 
     var h = '<div class="step"><p><strong>Step 1.</strong> Mean &theta;/C</p>' +
       '<p class="formula">Mean ' + frac('&theta;', '<em>C</em>') + ' = ' + frac('sum of the four values of ' + frac('&theta;', '<em>C</em>'), String(rows.length)) + '</p>' +
@@ -257,6 +259,7 @@
 
     // result card
     var err = Math.abs(S - STD_S) / STD_S * 100;
+    $('calcS').textContent = f2(S);
     $('resS').textContent = f2(S);
     $('resErr').textContent = f2(err);
     var p = '<div class="step"><p><strong>% error</strong></p>' +

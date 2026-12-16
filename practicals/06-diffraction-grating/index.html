@@ -157,9 +157,9 @@
     <h2>Result</h2>
     <div id="resultOut"><p class="muted">Enter the lines per inch and all readings of both orders in Table 6.1 to see the working here.</p></div>
     <div id="verdictBox"></div>
-    <p>Mean wavelength &lambda; = <span class="frac"><span>&lambda;<sub>1</sub> + &lambda;<sub>2</sub></span><span>2</span></span></p>
+    <p>Mean wavelength &lambda; = <span class="frac"><span>&lambda;<sub>1</sub> + &lambda;<sub>2</sub></span><span>2</span></span> = <strong class="calc" id="meanOut">&hellip;</strong> &Aring;</p>
     <p>(Standard value of &lambda; is 5893 &Aring; for sodium light) (1 &Aring; = 10<sup>-8</sup> cm = 10<sup>-10</sup> m)</p>
-    <p>% error = <span class="frac"><span>|&lambda; &minus; 5893|</span><span>5893</span></span> &times; 100</p>
+    <p>% error = <span class="frac"><span>|&lambda; &minus; 5893|</span><span>5893</span></span> &times; 100 = <strong class="calc" id="pctOut">&hellip;</strong> %</p>
   </section>
 
   <section class="card" id="precautions">
@@ -319,10 +319,12 @@
 
     var out = $('resultOut'), vbox = $('verdictBox');
     vbox.innerHTML = '';
+    $('meanOut').textContent = '\u2026'; $('pctOut').textContent = '\u2026';
     if (lam[1] !== null && lam[2] !== null) {
       var mean = (lam[1] + lam[2]) / 2;
       var meanA = mean * 1e8;
       var pct = Math.abs(meanA - STD) / STD * 100;
+      $('meanOut').textContent = meanA.toFixed(1); $('pctOut').textContent = pct.toFixed(2);
       var pairGap = Math.abs(lam[1] - lam[2]) / mean * 100;
       var farther = Math.abs(lam[1] * 1e8 - STD) >= Math.abs(lam[2] * 1e8 - STD) ? 1 : 2;
       if (pairGap > S.lambdaPairWarnPercent) {

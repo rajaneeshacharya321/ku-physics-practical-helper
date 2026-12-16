@@ -293,7 +293,7 @@
         if (d2 < D.plausible.depression2kg.min || d2 > D.plausible.depression2kg.max) {
           f('dep2').classList.add('flag-bad'); f('dep2').title = D.hints.outOfRange;
         }
-      } else { f('dep2').textContent = ''; }
+      } else { f('dep2').textContent = ys[i] !== null ? '\u2014' : ''; }
       dep.push(d); dep2.push(d2);
     });
     state = { loads: loads, ys: ys, dep: dep, dep2: dep2 };

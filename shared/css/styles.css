@@ -347,7 +347,7 @@ body.typing .fab-pdf, body.typing .to-top { display: none; }
 .fig-badge.example { color: #7a4a00; background: #ffe7a8; border: 1px solid #d98200; }
 figure.fig-yours { border: 2px solid #1b7f3b; }
 figure.fig-example { border: 2px dashed #d98200; background: #fffaf0; }
-figure.fig-example svg { max-width: 400px !important; }
+figure.fig-example svg { max-width: min(400px, 100%) !important; }
 .fig-yours svg { display: block; width: 100%; height: auto; }
 @media print { figure.fig-yours, figure.fig-example { border-width: 1px; } .fig-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 
