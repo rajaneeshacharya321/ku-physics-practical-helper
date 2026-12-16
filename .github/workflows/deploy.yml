@@ -1,0 +1,27 @@
+name: Deploy to Cloudflare Pages
+
+# Every push to main publishes the site. Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   (token with "Cloudflare Pages: Edit")
+#   CLOUDFLARE_ACCOUNT_ID
+# Until both exist, the job just skips the deploy step.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build deploy folder (no dev scripts)
+        run: |
+          mkdir dist
+          rsync -a --exclude='.git' --exclude='.github' --exclude='node_modules' \
+            --exclude='_fix*.py' --exclude='_balance.py' --exclude='_sitecheck.*' --exclude='build-upload.ps1' ./ dist/
+      - name: Publish
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: npx --yes wrangler@4 pages deploy dist --project-name ku-physics-helper --branch main --commit-dirty=true
