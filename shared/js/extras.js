@@ -224,6 +224,46 @@
     f.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
+  // put one value into one box (as text, never HTML); returns true if the box took it
+  function setField(f, v) {
+    var t = (f.type || '').toLowerCase();
+    if (t === 'checkbox' || t === 'radio') {
+      if (typeof v === 'string') {
+        var s = v.trim().toLowerCase();
+        if (/^(true|yes|y|1|on|checked)$/.test(s)) v = true; else if (/^(false|no|n|0|off)$/.test(s)) v = false;
+      }
+      if (typeof v !== 'boolean') return false;
+      f.checked = v;
+    } else if (f.tagName === 'SELECT') {
+      var sv = String(v).trim(), hit = null;
+      [].forEach.call(f.options, function (o) { if (hit === null && (o.value === sv || o.text.trim() === sv)) hit = o.value; });
+      if (hit === null) return false;
+      f.value = hit;
+    } else {
+      if (typeof v !== 'string' && typeof v !== 'number') return false;
+      v = String(v).trim();
+      if (t === 'number') {
+        var m = v.replace(/\u2212/g, '-').match(/-?\d*\.?\d+(?:[eE][+-]?\d+)?/);
+        if (!m) return false;
+        v = m[0];
+      }
+      f.value = v.slice(0, 200);
+    }
+    fire(f);
+    return true;
+  }
+
+  // fill boxes from an object of {key: value}; returns how many boxes were filled
+  function apply(data) {
+    var applied = 0;
+    fields().forEach(function (f, i) {
+      var k = keyOf(f, i);
+      if (!Object.prototype.hasOwnProperty.call(data, k)) return;
+      if (setField(f, data[k])) applied++;
+    });
+    return applied;
+  }
+
   // fill the boxes from a shared link; returns how many boxes were filled
   function restore() {
     var h = location.hash.replace(/^#/, '');
@@ -231,27 +271,13 @@
     var data;
     try { data = dec(h.slice(PARAM.length)); } catch (e) { return 0; }
     if (!data || typeof data !== 'object' || Array.isArray(data)) return 0;
-    var applied = 0;
-    fields().forEach(function (f, i) {
-      var k = keyOf(f, i);
-      if (!Object.prototype.hasOwnProperty.call(data, k)) return;
-      var v = data[k], t = (f.type || '').toLowerCase();
-      if (t === 'checkbox' || t === 'radio') {
-        if (typeof v !== 'boolean') return;
-        f.checked = v;
-      } else if (f.tagName === 'SELECT') {
-        if (!([].some.call(f.options, function (o) { return o.value === String(v); }))) return;
-        f.value = String(v);
-      } else {
-        if (typeof v !== 'string' && typeof v !== 'number') return;
-        f.value = String(v).slice(0, 200);   // only ever put into a box as text, never as HTML
-      }
-      fire(f);
-      applied++;
-    });
+    var applied = apply(data);
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* keep the hash */ }
     return applied;
   }
+
+  // used by the import feature (section 6)
+  window.KUReadings = { fields: fields, keyOf: keyOf, setField: setField, apply: apply, dec: dec };
 
   function addStyle() {
     if (document.getElementById('share-style')) return;
@@ -331,4 +357,136 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
   else go();
+})();
+
+/* 6. IMPORT READINGS: paste or upload readings (name = value, JSON, CSV/TSV, or a plain table) to fill the boxes. */
+(function () {
+  'use strict';
+  function start() {
+    var R = window.KUReadings, main = document.querySelector('main');
+    if (!R || !main || main.querySelector('.practical-list')) return;
+    function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+    function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 80); }
+    function tableName(t, n) { var c = t.querySelector('caption'); return clean(c ? c.textContent : '') || t.id || 'Table ' + (n + 1); }
+
+    // every box with a readable name and a description for the AI
+    function boxes() {
+      var tables = [].slice.call(main.querySelectorAll('table'));
+      return R.fields().map(function (f, i) {
+        var tr = f.closest('tr'), t = f.closest('table'), name = f.id, desc = '';
+        if (tr && t) {
+          var n = tables.indexOf(t), td = f.closest('td,th'), head = t.querySelector('tr');
+          var rows = [].filter.call(t.querySelectorAll('tr'), function (r) { return r.querySelector('input,select'); });
+          if (!name) name = (t.id || 'table' + (n + 1)) + '.row' + (rows.indexOf(tr) + 1) + '.' + (f.getAttribute('data-f') || 'col' + (td.cellIndex + 1));
+          var first = tr.cells[0], col = head && head !== tr && head.cells[td.cellIndex];
+          desc = [tableName(t, n), 'row ' + (rows.indexOf(tr) + 1), first && !first.querySelector('input,select') ? clean(first.textContent) : '', col ? clean(col.textContent) : ''].filter(Boolean).join(', ');
+        } else {
+          desc = clean((f.closest('label,p,li,div') || f.parentNode).textContent);
+        }
+        return { f: f, name: name || 'box' + (i + 1), desc: desc };
+      });
+    }
+
+    function template() {
+      return 'Read my readings from the attached photo. Reply with ONLY the lines below, keeping each name, with the value after "=".\n' +
+        'Leave the value empty if it is not in the photo. Never guess or calculate a value.\n\n' +
+        boxes().map(function (b) { return b.name + ' =    # ' + b.desc; }).join('\n');
+    }
+
+    function fill(text) {
+      var byName = {}, done = 0, unknown = 0;
+      boxes().forEach(function (b) { byName[b.name.toLowerCase()] = b.f; });
+      function put(k, v) {
+        if (v === null || v === undefined || String(v).trim() === '') return;
+        var f = byName[String(k).trim().toLowerCase()];
+        if (f && R.setField(f, v)) done++; else unknown++;
+      }
+      var body = text.replace(/^\s*```.*$/gm, '').trim();
+      if (body.charAt(0) === '{') {
+        var o; try { o = JSON.parse(body); } catch (e) { return { error: 'That JSON could not be read.' }; }
+        Object.keys(o).forEach(function (k) { put(k, o[k]); });
+      } else {
+        body.split(/\r?\n/).forEach(function (line) {
+          var m = line.replace(/\s+#.*$/, '').match(/^\s*([^=:,;\t]+?)\s*[=:,;\t](.*)$/);
+          if (m && byName[m[1].trim().toLowerCase()]) put(m[1], m[2].trim());
+        });
+      }
+      return { done: done, unknown: unknown };
+    }
+
+    // a plain table of numbers (from Excel or CSV) goes into one table of the page, row by row
+    function fillTable(text, table) {
+      var all = boxes(), done = 0, r = 0;
+      var rows = [].map.call(table.querySelectorAll('tr'), function (tr) {
+        return all.filter(function (b) { return b.f.closest('tr') === tr; });
+      }).filter(function (a) { return a.length; });
+      text.split(/\r?\n/).forEach(function (line) {
+        if (r >= rows.length || !/\d/.test(line)) return;
+        var cells = line.trim().replace(/^\||\|$/g, '').split(/\t|,|;|\||\s+/).map(function (c) { return c.trim(); }).filter(Boolean);
+        if (!cells.every(function (c) { return /^[-+\u2212]?\d*\.?\d+([eE][-+]?\d+)?$|^-$/.test(c); })) return;
+        var row = rows[r++];
+        if (cells.length > row.length) cells = cells.slice(cells.length - row.length);   // drop serial-number columns
+        cells.forEach(function (c, i) { if (c !== '-' && R.setField(row[i].f, c)) done++; });
+      });
+      return { done: done, unknown: 0 };
+    }
+
+    var style = el('style');
+    style.textContent = '.imp-fab{top:calc(78px + env(safe-area-inset-top,0px))!important}' +
+      '.imp-panel{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:14px}' +
+      '.imp-card{background:#fff;color:#1c2430;border-radius:14px;padding:16px;width:100%;max-width:560px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px}' +
+      '.imp-card textarea{width:100%;box-sizing:border-box;min-height:170px;font-family:monospace;font-size:13px}' +
+      '.imp-card button,.imp-card select{padding:9px 12px;border-radius:8px;border:1.5px solid #143f82;background:#fff;color:#143f82;font:inherit;cursor:pointer;max-width:100%}' +
+      '.imp-card button.go{background:#143f82;color:#fff;font-weight:700}' +
+      '@media print{.imp-fab,.imp-panel{display:none!important}}';
+    document.head.appendChild(style);
+
+    var panel = el('div', '', 'imp-panel no-print'), card = el('div', '', 'imp-card');
+    card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Import readings');
+    var copy = el('button', '1. Copy the format for your AI'), area = el('textarea'), file = el('input'), target = el('select'), go = el('button', 'Fill the boxes', 'go'), close = el('button', 'Close'), msg = el('div');
+    copy.type = go.type = close.type = 'button'; msg.setAttribute('role', 'status');
+    area.placeholder = 'Paste the AI reply, JSON, CSV, or a table of numbers here';
+    file.type = 'file'; file.accept = '.txt,.csv,.tsv,.json,.md';
+    [el('strong', 'Import readings'), el('div', 'Give your AI the copied format with a photo of your readings, then paste or upload its reply.'), copy, area, file, target, go, msg, close].forEach(function (x) { card.appendChild(x); });
+    panel.appendChild(card); document.body.appendChild(panel);
+
+    copy.onclick = function () {
+      var t = template();
+      function manual() { area.value = t; area.select(); msg.textContent = 'Copy the text selected above.'; }
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { msg.textContent = 'Format copied. Send it to your AI with the photo.'; }, manual); else manual();
+    };
+    file.onchange = function () {
+      if (!file.files[0]) return;
+      var rd = new FileReader();
+      rd.onload = function () { area.value = rd.result; msg.textContent = 'File loaded. Press "Fill the boxes".'; };
+      rd.readAsText(file.files[0]);
+    };
+    go.onclick = function () {
+      var t = target.value === '' ? null : main.querySelectorAll('table')[+target.value];
+      var res = t ? fillTable(area.value, t) : fill(area.value);
+      msg.textContent = res.error ? res.error : res.done
+        ? res.done + ' boxes filled.' + (res.unknown ? ' ' + res.unknown + ' values did not match a box.' : '') + ' Check them against your notebook.'
+        : 'Nothing matched. Use the copied format, or choose a table above for plain rows of numbers.';
+    };
+    function shut() { panel.style.display = 'none'; }
+    close.onclick = shut;
+    panel.addEventListener('click', function (e) { if (e.target === panel) shut(); });
+    document.addEventListener('keydown', function (e) { if (e.code === 'Escape') shut(); });
+
+    var fab = el('button', '', 'share-fab imp-fab no-print');
+    fab.type = 'button'; fab.title = 'Import readings'; fab.setAttribute('aria-label', 'Import readings');
+    fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>';
+    fab.onclick = function () {
+      target.textContent = '';
+      var auto = el('option', 'Read by box names (AI reply, JSON, CSV)'); auto.value = ''; target.appendChild(auto);
+      [].forEach.call(main.querySelectorAll('table'), function (t, n) {
+        if (!t.querySelector('input,select')) return;
+        var o = el('option', 'Plain rows of numbers into: ' + tableName(t, n)); o.value = n; target.appendChild(o);
+      });
+      msg.textContent = ''; panel.style.display = 'flex';
+    };
+    document.body.appendChild(fab);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
