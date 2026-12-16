@@ -19,5 +19,5 @@ if ($LASTEXITCODE -ne 0) { throw 'zip failed' }
 Write-Host "Built: $zip  ($([math]::Round((Get-Item $zip).Length/1KB)) KB)"
 
 if ($Deploy) {
-  npx --yes wrangler pages deploy $out --project-name $Project --branch main
+  npx --yes wrangler@4 deploy --assets $out --name $Project --compatibility-date 2026-12-01
 }

@@ -1,7 +1,7 @@
-name: Deploy to Cloudflare Pages
+name: Deploy to Cloudflare (Worker with static assets)
 
 # Every push to main publishes the site. Needs two repository secrets (Settings > Secrets and variables > Actions):
-#   CLOUDFLARE_API_TOKEN   (token with "Cloudflare Pages: Edit")
+#   CLOUDFLARE_API_TOKEN   (token with Account > "Workers Scripts: Edit"; use the "Edit Cloudflare Workers" template)
 #   CLOUDFLARE_ACCOUNT_ID
 # Until both exist, the job just skips the deploy step.
 on:
@@ -24,4 +24,4 @@ jobs:
             --exclude='_fix*.py' --exclude='_balance.py' --exclude='_sitecheck.*' --exclude='build-upload.ps1' ./ dist/
       - name: Publish
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' }}
-        run: npx --yes wrangler@4 pages deploy dist --project-name ku-physics-helper --branch main --commit-dirty=true
+        run: npx --yes wrangler@4 deploy --assets dist --name ku-physics-helper --compatibility-date 2026-12-01
