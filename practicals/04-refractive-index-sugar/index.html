@@ -198,6 +198,7 @@
 </main>
 
 <script src="../../shared/js/graphpaper.js"></script>
+<script src="../../shared/js/smooth.js"></script>
 <script>
 (function () {
   'use strict';
@@ -238,7 +239,10 @@
   })();
 
   // Fig. 4.3: refractive index against concentration, drawn from the finished rows.
-  function drawGraph(rows) {
+  var lastRows = null;
+    CurveSmooth.controls(document.getElementById('plotBox'), function () { if (lastRows) drawGraph(lastRows); });
+    function drawGraph(rows) {
+      lastRows = rows;
     var W = 760, H = 540, L = 88, R = 28, T = 46, B = 76, pw = W - L - R, ph = H - T - B;
     var ymin = 1.32, ymax = 1.38, XMAX = 40, i, k, s;
     for (i = 0; i < rows.length; i++) {
@@ -265,8 +269,7 @@
     s += '<text transform="translate(20 ' + (T + ph / 2) + ') rotate(-90)" font-size="16" text-anchor="middle" fill="#1c2430">Refractive index</text>';
     var pts = rows.slice().sort(function (p, q) { return p.c - q.c; });
     if (pts.length > 1) {
-      var d = '';
-      for (i = 0; i < pts.length; i++) { d += (i ? 'L' : 'M') + X(pts[i].c).toFixed(1) + ' ' + Y(pts[i].m).toFixed(1) + ' '; }
+      var d = CurveSmooth.path(pts.map(function (p) { return [X(p.c), Y(p.m)]; }));
       s += '<path d="' + d + '" fill="none" stroke="#143f82" stroke-width="1.8"/>';
     }
     for (i = 0; i < pts.length; i++) {

@@ -1,0 +1,142 @@
+/*
+ * Curve smoothing for the live graphs of practicals 1, 4 and 7 (window.CurveSmooth).
+ * Display only: it takes screen points and returns an SVG path. Readings, plotted points and results are never touched.
+ *   off    - straight lines between the points
+ *   smooth - monotone cubic through every point (no overshoot, no invented bumps)
+ *   extra  - best smooth curve that stays within MAX_PX of every point
+ * Add the buttons with CurveSmooth.controls(elementBeforeWhichToInsert, redrawFunction).
+ */
+(function () {
+  'use strict';
+  var KEY = 'kuph-curve-mode', MODES = [['off', 'Off'], ['smooth', 'Smooth'], ['extra', 'Extra smooth']];
+  var MAX_PX = 6, mode = 'smooth';
+  try { var saved = localStorage.getItem(KEY); if (/^(off|smooth|extra)$/.test(saved)) mode = saved; } catch (e) {}
+
+  function solve(A, b) {
+    var n = b.length, i, j, k;
+    for (k = 0; k < n; k++) {
+      var m = k;
+      for (i = k + 1; i < n; i++) if (Math.abs(A[i][k]) > Math.abs(A[m][k])) m = i;
+      var t = A[k]; A[k] = A[m]; A[m] = t; t = b[k]; b[k] = b[m]; b[m] = t;
+      for (i = k + 1; i < n; i++) {
+        var f = A[i][k] / A[k][k];
+        for (j = k; j < n; j++) A[i][j] -= f * A[k][j];
+        b[i] -= f * b[k];
+      }
+    }
+    var z = new Array(n);
+    for (i = n - 1; i >= 0; i--) {
+      var s = b[i];
+      for (j = i + 1; j < n; j++) s -= A[i][j] * z[j];
+      z[i] = s / A[i][i];
+    }
+    return z;
+  }
+
+  function penalised(x, y, lam) {
+    var n = x.length, span = x[n - 1] - x[0], A = [], i, a, c;
+    for (i = 0; i < n; i++) { A.push(new Array(n).fill(0)); A[i][i] = 1; }
+    for (i = 1; i < n - 1; i++) {
+      var h0 = (x[i] - x[i - 1]) / span, h1 = (x[i + 1] - x[i]) / span;
+      var d = [2 / (h0 * (h0 + h1)), -2 / (h0 * h1), 2 / (h1 * (h0 + h1))], w = lam * (h0 + h1) / 2;
+      for (a = 0; a < 3; a++) for (c = 0; c < 3; c++) A[i - 1 + a][i - 1 + c] += w * d[a] * d[c];
+    }
+    return solve(A, y.slice());
+  }
+
+  function auto(x, y) {
+    if (x.length < 4) return y;
+    var lo = -12, hi = 0, best = y, k;
+    for (k = 0; k < 30; k++) {
+      var mid = (lo + hi) / 2, z = penalised(x, y, Math.pow(10, mid));
+      var dev = Math.max.apply(null, z.map(function (v, i) { return Math.abs(v - y[i]); }));
+      if (dev <= MAX_PX) { best = z; lo = mid; } else hi = mid;
+    }
+    return best;
+  }
+
+  // Fritsch-Carlson monotone cubic, sampled
+  function sample(x, y) {
+    var n = x.length, s = [], m = [], i, k, out = [];
+    for (i = 0; i < n - 1; i++) s.push((y[i + 1] - y[i]) / (x[i + 1] - x[i]));
+    m[0] = s[0]; m[n - 1] = s[n - 2];
+    for (i = 1; i < n - 1; i++) {
+      if (s[i - 1] * s[i] <= 0) m[i] = 0;
+      else {
+        var a = x[i] - x[i - 1], b = x[i + 1] - x[i], w1 = 2 * b + a, w2 = b + 2 * a;
+        m[i] = (w1 + w2) / (w1 / s[i - 1] + w2 / s[i]);
+      }
+    }
+    for (i = 0; i < n - 1; i++) {
+      var h = x[i + 1] - x[i];
+      for (k = 0; k <= 40; k++) {
+        var t = k / 40, t2 = t * t, t3 = t2 * t;
+        out.push([x[i] + t * h, (2 * t3 - 3 * t2 + 1) * y[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * y[i + 1] + (t3 - t2) * h * m[i + 1]]);
+      }
+    }
+    return out;
+  }
+
+  function points(P) {
+    var q = P.slice().sort(function (a, b) { return a[0] - b[0]; });
+    if (mode === 'off' || q.length < 3) return q;
+    var x = [], y = [], c = [];
+    q.forEach(function (p) {
+      var l = x.length - 1;
+      if (l >= 0 && Math.abs(p[0] - x[l]) < 1e-6) { y[l] = (y[l] * c[l] + p[1]) / (c[l] + 1); c[l]++; }
+      else { x.push(p[0]); y.push(p[1]); c.push(1); }
+    });
+    if (x.length < 3) return q;
+    return sample(x, mode === 'extra' ? auto(x, y) : y);
+  }
+
+  function path(P) {
+    return points(P).map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+  }
+
+  // x where the drawn curve crosses the horizontal screen line y, or null
+  function xAtY(P, y) {
+    var q = points(P), i;
+    for (i = 0; i < q.length - 1; i++) {
+      var a = q[i], b = q[i + 1];
+      if (a[1] !== b[1] && (a[1] - y) * (b[1] - y) <= 0) return a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1]);
+    }
+    return null;
+  }
+
+  function controls(before, redraw) {
+    if (!before) return;
+    var box = document.createElement('div');
+    box.className = 'no-print curve-modes';
+    box.style.cssText = 'display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:10px 0';
+    box.innerHTML = '<span style="font-weight:600">Curve:</span>';
+    var btns = MODES.map(function (md) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = md[1]; b.dataset.mode = md[0];
+      b.style.cssText = 'padding:7px 14px;border-radius:999px;border:1px solid #143f82;cursor:pointer;font:inherit';
+      b.addEventListener('click', function () {
+        mode = md[0];
+        try { localStorage.setItem(KEY, mode); } catch (e) {}
+        paint(); redraw();
+      });
+      box.appendChild(b);
+      return b;
+    });
+    var note = document.createElement('small');
+    note.style.cssText = 'flex-basis:100%;opacity:.75';
+    note.textContent = 'Changes only how the line is drawn. Your points, readings and results stay the same.';
+    box.appendChild(note);
+    function paint() {
+      btns.forEach(function (b) {
+        var on = b.dataset.mode === mode;
+        b.style.background = on ? '#143f82' : '#fff';
+        b.style.color = on ? '#fff' : '#143f82';
+        b.setAttribute('aria-pressed', on);
+      });
+    }
+    paint();
+    before.parentNode.insertBefore(box, before);
+  }
+
+  window.CurveSmooth = { path: path, xAtY: xAtY, controls: controls };
+})();

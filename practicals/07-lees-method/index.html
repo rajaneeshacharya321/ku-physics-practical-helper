@@ -202,6 +202,7 @@
 
 <script src="../../shared/js/maths.js"></script>
 <script src="../../shared/js/graphpaper.js"></script>
+<script src="../../shared/js/smooth.js"></script>
 <script>
 (function () {
   'use strict';
@@ -283,13 +284,15 @@
     h += GraphPaper.lines({ left: L, right: R, top: Tp, bottom: B,
       xFrom: x0, xTo: x1, xStep: xs0, xMap: X, yFrom: y0, yTo: y1, yStep: ys0, yMap: Y });
     h += '<g stroke="#333" stroke-width="1.5" fill="none"><line x1="' + L + '" y1="' + Tp + '" x2="' + L + '" y2="' + B + '"/><line x1="' + L + '" y1="' + B + '" x2="' + R + '" y2="' + B + '"/></g>';
-    h += '<polyline fill="none" stroke="#143f82" stroke-width="1.8" points="' + q.map(function (a) { return X(a.t).toFixed(1) + ',' + Y(a.T).toFixed(1); }).join(' ') + '"/>';
+    var sp = q.map(function (a) { return [X(a.t), Y(a.T)]; });
+    h += '<path fill="none" stroke="#143f82" stroke-width="1.8" d="' + CurveSmooth.path(sp) + '"/>';
     q.forEach(function (a) { h += '<circle cx="' + X(a.t).toFixed(1) + '" cy="' + Y(a.T).toFixed(1) + '" r="5" fill="#143f82" stroke="#fff" stroke-width="1.2"/>'; });
     var cap = 'Your cooling curve, from Table 7.1.';
     if (th2 !== null) {
       h += '<line x1="' + L + '" y1="' + Y(th2).toFixed(1) + '" x2="' + R + '" y2="' + Y(th2).toFixed(1) + '" stroke="#888" stroke-dasharray="5 4"/>';
       h += '<text x="' + (L + 4) + '" y="' + (Y(th2) - 4).toFixed(1) + '" font-size="14" fill="#444">\u03b8\u2082 = ' + th2 + ' \u00b0C</text>';
-      var tc = crossing(p, th2);
+      var tc = crossing(p, th2), px = CurveSmooth.xAtY(sp, Y(th2));
+      if (tc !== null && px !== null) { tc = x0 + (px - L) / (R - L) * (x1 - x0); }  // keep P on the drawn curve
       if (tc !== null) {
         h += '<circle cx="' + X(tc).toFixed(1) + '" cy="' + Y(th2).toFixed(1) + '" r="6" fill="#c0392b"/>';
         h += '<text x="' + (X(tc) + 9).toFixed(1) + '" y="' + (Y(th2) - 9).toFixed(1) + '" font-size="16" font-weight="700" fill="#c0392b">P</text>';
@@ -375,6 +378,7 @@
     showK(rate);
   }
 
+  CurveSmooth.controls($('coolPlot'), update);
   var ids = ['inM', 'inS', 'inD', 'ind', 'inT1', 'inT2', 'inRate'], n;
   for (n = 1; n <= NOBS; n++) { ids.push('tt' + n, 'tT' + n); }
   ids.forEach(function (id) { $(id).addEventListener('input', update); });

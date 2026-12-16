@@ -121,7 +121,7 @@
       var side = pair2[0], pts = pair2[1];
       var sc = pts.map(function (q) { return [X(side, q.d), Y(q.T)]; });
       if (sc.length > 1) {
-        s += '<path d="' + smooth(sc) + '" fill="none" stroke="' + COL[side] + '" stroke-width="2"/>';
+        s += '<path d="' + CurveSmooth.path(sc) + '" fill="none" stroke="' + COL[side] + '" stroke-width="2"/>';
       }
       sc.forEach(function (c) {
         s += side === 'A'
@@ -142,6 +142,7 @@
     host.innerHTML = s;
   }
 
+  CurveSmooth.controls(host, draw);
   pair.addEventListener('input', draw);
   window.addEventListener('resize', draw);
   draw();
