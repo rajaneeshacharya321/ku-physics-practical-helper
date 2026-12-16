@@ -8,9 +8,9 @@
  */
 (function () {
   'use strict';
-  var KEY = 'kuph-curve-mode', MODES = [['off', 'Off'], ['smooth', 'Smooth'], ['extra', 'Extra smooth']];
-  var MAX_PX = 6, mode = 'smooth';
-  try { var saved = localStorage.getItem(KEY); if (/^(off|smooth|extra)$/.test(saved)) mode = saved; } catch (e) {}
+  var KEY = 'kuph-graph-view', MODES = [['data', 'Data graph'], ['smooth', 'Smooth graph']];
+  var MAX_PX = 3, mode = 'data';   // 3 px is less than a plotted dot's radius, so the smooth line still touches every dot
+  try { var saved = localStorage.getItem(KEY); if (/^(data|smooth)$/.test(saved)) mode = saved; } catch (e) {}
 
   function solve(A, b) {
     var n = b.length, i, j, k;
@@ -79,7 +79,7 @@
 
   function points(P) {
     var q = P.slice().sort(function (a, b) { return a[0] - b[0]; });
-    if (mode === 'off' || q.length < 3) return q;
+    if (mode === 'data' || q.length < 3) return q;
     var x = [], y = [], c = [];
     q.forEach(function (p) {
       var l = x.length - 1;
@@ -87,7 +87,7 @@
       else { x.push(p[0]); y.push(p[1]); c.push(1); }
     });
     if (x.length < 3) return q;
-    return sample(x, mode === 'extra' ? auto(x, y) : y);
+    return sample(x, auto(x, y));
   }
 
   function path(P) {
@@ -108,12 +108,11 @@
     if (!before) return;
     var box = document.createElement('div');
     box.className = 'no-print curve-modes';
-    box.style.cssText = 'display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:10px 0';
-    box.innerHTML = '<span style="font-weight:600">Curve:</span>';
+    box.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:0;margin:10px 0;border:1px solid #143f82;border-radius:10px;overflow:hidden';
     var btns = MODES.map(function (md) {
       var b = document.createElement('button');
       b.type = 'button'; b.textContent = md[1]; b.dataset.mode = md[0];
-      b.style.cssText = 'padding:7px 14px;border-radius:999px;border:1px solid #143f82;cursor:pointer;font:inherit';
+      b.style.cssText = 'padding:11px 8px;border:0;cursor:pointer;font:inherit;font-weight:600';
       b.addEventListener('click', function () {
         mode = md[0];
         try { localStorage.setItem(KEY, mode); } catch (e) {}
@@ -123,8 +122,7 @@
       return b;
     });
     var note = document.createElement('small');
-    note.style.cssText = 'flex-basis:100%;opacity:.75';
-    note.textContent = 'Changes only how the line is drawn. Your points, readings and results stay the same.';
+    note.style.cssText = 'grid-column:1/-1;padding:5px 10px;text-align:center;background:#fff;color:#555;border-top:1px solid #143f82';
     box.appendChild(note);
     function paint() {
       btns.forEach(function (b) {
@@ -133,6 +131,9 @@
         b.style.color = on ? '#fff' : '#143f82';
         b.setAttribute('aria-pressed', on);
       });
+      note.textContent = mode === 'data'
+        ? 'Straight lines from each reading to the next, exactly as entered.'
+        : 'A smooth curve that still touches every dot. Your dots, readings and table results do not change.';
     }
     paint();
     before.parentNode.insertBefore(box, before);

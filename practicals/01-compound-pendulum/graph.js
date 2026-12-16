@@ -66,7 +66,7 @@
       return;
     }
 
-    var W = Math.max(300, host.clientWidth || 700);
+    var W = Math.max(300, +host.dataset.baseW || host.clientWidth || 700);   // baseW is set while zoomed (graphview.js)
     var H = Math.round(Math.min(620, Math.max(380, W * 0.7)));
     var narrow = W < 520;
     var plotL = narrow ? 54 : 66, plotR = W - 14, plotT = 34, plotB = H - 52;
