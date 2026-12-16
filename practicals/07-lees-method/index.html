@@ -285,8 +285,9 @@
       xFrom: x0, xTo: x1, xStep: xs0, xMap: X, yFrom: y0, yTo: y1, yStep: ys0, yMap: Y });
     h += '<g stroke="#333" stroke-width="1.5" fill="none"><line x1="' + L + '" y1="' + Tp + '" x2="' + L + '" y2="' + B + '"/><line x1="' + L + '" y1="' + B + '" x2="' + R + '" y2="' + B + '"/></g>';
     var sp = q.map(function (a) { return [X(a.t), Y(a.T)]; });
-    h += '<path fill="none" stroke="#143f82" stroke-width="1.8" d="' + CurveSmooth.path(sp) + '"/>';
-    q.forEach(function (a) { h += '<circle cx="' + X(a.t).toFixed(1) + '" cy="' + Y(a.T).toFixed(1) + '" r="5" fill="#143f82" stroke="#fff" stroke-width="1.2"/>'; });
+    h += '<path fill="none" stroke="#143f82" stroke-width="1.2" d="' + CurveSmooth.path(sp) + '"/>';
+    // small dots, so the curve and the graph-paper lines stay visible
+    q.forEach(function (a) { h += '<circle cx="' + X(a.t).toFixed(1) + '" cy="' + Y(a.T).toFixed(1) + '" r="3" fill="#143f82"/>'; });
     var cap = 'Your cooling curve, from Table 7.1.';
     if (th2 !== null) {
       h += '<line x1="' + L + '" y1="' + Y(th2).toFixed(1) + '" x2="' + R + '" y2="' + Y(th2).toFixed(1) + '" stroke="#888" stroke-dasharray="5 4"/>';
@@ -294,12 +295,25 @@
       var tc = crossing(p, th2), px = CurveSmooth.xAtY(sp, Y(th2));
       if (tc !== null && px !== null) { tc = x0 + (px - L) / (R - L) * (x1 - x0); }  // keep P on the drawn curve
       if (tc !== null) {
-        h += '<circle cx="' + X(tc).toFixed(1) + '" cy="' + Y(th2).toFixed(1) + '" r="6" fill="#c0392b"/>';
+        h += '<circle cx="' + X(tc).toFixed(1) + '" cy="' + Y(th2).toFixed(1) + '" r="4" fill="#c0392b"/>';
         h += '<text x="' + (X(tc) + 9).toFixed(1) + '" y="' + (Y(th2) - 9).toFixed(1) + '" font-size="16" font-weight="700" fill="#c0392b">P</text>';
         if (rate !== null) {
           var dx = (x1 - x0) / 4;
-          h += '<line clip-path="url(#clipPlot)" x1="' + X(tc - dx).toFixed(1) + '" y1="' + Y(th2 + rate * dx).toFixed(1) + '" x2="' + X(tc + dx).toFixed(1) + '" y2="' + Y(th2 - rate * dx).toFixed(1) + '" stroke="#c0392b" stroke-width="1.6"/>';
-          cap += ' Red line: tangent at P (rate of cooling entered below).';
+          h += '<line clip-path="url(#clipPlot)" x1="' + X(tc - dx).toFixed(1) + '" y1="' + Y(th2 + rate * dx).toFixed(1) + '" x2="' + X(tc + dx).toFixed(1) + '" y2="' + Y(th2 - rate * dx).toFixed(1) + '" stroke="#c0392b" stroke-width="1.4"/>';
+          // slope triangle ABC on the tangent: AC = d(theta), CB = dt, kept inside the plot
+          var half = GraphPaper.niceStep(x1 - x0, 5);
+          while (half > 1 && (tc - half < x0 || tc + half > x1 || th2 + rate * half > y1 || th2 - rate * half < y0)) { half /= 2; }
+          var ax = X(tc - half), ay = Y(th2 + rate * half), bx = X(tc + half), by = Y(th2 - rate * half);
+          var num3 = function (v) { return Number(v.toPrecision(3)); };
+          h += '<path d="M' + ax.toFixed(1) + ' ' + ay.toFixed(1) + 'V' + by.toFixed(1) + 'H' + bx.toFixed(1) + '" fill="none" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="6 3"/>';
+          h += '<path d="M' + ax.toFixed(1) + ' ' + (by - 9).toFixed(1) + 'h9v9" fill="none" stroke="#c0392b" stroke-width="1"/>';
+          h += '<g font-size="14" font-weight="700" fill="#c0392b" stroke="#fff" stroke-width="3" paint-order="stroke">' +
+            '<text x="' + (ax + 6).toFixed(1) + '" y="' + (ay - 6).toFixed(1) + '">A</text>' +
+            '<text x="' + (bx + 6).toFixed(1) + '" y="' + (by - 4).toFixed(1) + '">B</text>' +
+            '<text x="' + (ax - 6).toFixed(1) + '" y="' + (by + 16).toFixed(1) + '" text-anchor="end">C</text>' +
+            '<text x="' + (ax - 6).toFixed(1) + '" y="' + ((ay + by) / 2 + 5).toFixed(1) + '" text-anchor="end">d\u03b8 = ' + num3(rate * 2 * half) + ' \u00b0C</text>' +
+            '<text x="' + ((ax + bx) / 2).toFixed(1) + '" y="' + (by + 18).toFixed(1) + '" text-anchor="middle">dt = ' + num3(2 * half) + ' s</text></g>';
+          cap += ' Red line: tangent at P. Triangle ABC: d\u03b8/dt = AC/CB = ' + num3(rate * 2 * half) + '/' + num3(2 * half) + ' \u00b0C/s (from the rate entered below).';
         }
       }
     }
