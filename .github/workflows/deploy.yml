@@ -20,7 +20,7 @@ jobs:
       - name: Build deploy folder (no dev scripts)
         run: |
           mkdir dist
-          rsync -a --exclude='.git' --exclude='.github' --exclude='node_modules' \
+          rsync -a --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='supabase' \
             --exclude='_fix*.py' --exclude='_balance.py' --exclude='_sitecheck.*' --exclude='build-upload.ps1' ./ dist/
       - name: Publish
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' }}

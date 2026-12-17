@@ -53,7 +53,7 @@ To run your own copy, for example to use it offline:
 
 ## Sharing readings
 
-Use the share button on any practical page to copy a link with the readings inside it. Nothing is uploaded. Older short `#db=` links still load from Supabase and need internet. When you add a new file to the site, add it to the list in `sw.js`.
+Use the share button on any practical page to copy a link with the readings inside it. Separately, entered readings are saved to Supabase automatically, without names (`shared/js/autosave.js`); offline entries upload later. Older short `#db=` links still load from Supabase and need internet. When you add a new file to the site, add it to the list in `sw.js`.
 
 The browser uses the project's publishable key from `shared/js/config.js`. This key is designed for public clients; never put a Supabase secret or service-role key in the static site. Database access is controlled by the table's RLS policies.
 

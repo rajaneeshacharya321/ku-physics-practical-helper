@@ -168,11 +168,9 @@
 })();
 
 /*
- * 5. SHARE LINK (practical pages): "Share link with my readings" copies (or, on a phone, shares) a link that
- *    carries every box the student has filled in. Opening the link fills the same boxes and the page
- *    recalculates, so the graph, steps and result appear exactly as they were. Nothing is uploaded: the
- *    readings live in the part of the link after "#", which the browser never sends to any server.
- *    Only boxes that differ from the page's own starting values are stored, so links stay short.
+ * 5. LEGACY SHARE-LINK SUPPORT: old #share= links still restore their URL-encoded readings.
+ *    New share-button clicks are intercepted by shared/js/database-share.js and saved as
+ *    immutable Supabase snapshots. The helpers below remain for old links and the import feature.
  */
 (function () {
   'use strict';

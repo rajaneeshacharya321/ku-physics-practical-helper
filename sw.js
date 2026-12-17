@@ -37,7 +37,8 @@ var FILES = [
     "shared/js/maths.js",
     "shared/js/smooth.js",
     "shared/js/testtools.js",
-    "shared/js/offline.js"
+    "shared/js/offline.js",
+    "shared/js/autosave.js"
 ];
 
 // drop ?v=... and index.html so every spelling of a page finds the same saved copy

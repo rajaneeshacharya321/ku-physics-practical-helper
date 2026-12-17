@@ -1,3 +1,22 @@
+create schema if not exists app_private;
+revoke all on schema app_private from public;
+grant usage on schema app_private to anon;
+
+create or replace function app_private.current_share_token()
+returns text
+language sql
+stable
+security invoker
+set search_path = ''
+as $$
+  select lower(coalesce(
+    current_setting('request.headers', true)::json ->> 'x-share-token',
+    ''
+  ));
+$$;
+revoke all on function app_private.current_share_token() from public;
+grant execute on function app_private.current_share_token() to anon;
+
 create table public.shared_experiments (
   id uuid primary key default gen_random_uuid(),
   share_token uuid not null unique,
@@ -16,20 +35,10 @@ create policy "Read only with matching share token"
   on public.shared_experiments
   for select
   to anon
-  using (
-    share_token::text = lower(coalesce(
-      (select current_setting('request.headers', true)::json ->> 'x-share-token'),
-      ''
-    ))
-  );
+  using (share_token::text = (select app_private.current_share_token()));
 
 create policy "Insert only with matching share token"
   on public.shared_experiments
   for insert
   to anon
-  with check (
-    share_token::text = lower(coalesce(
-      (select current_setting('request.headers', true)::json ->> 'x-share-token'),
-      ''
-    ))
-  );
+  with check (share_token::text = (select app_private.current_share_token()));
