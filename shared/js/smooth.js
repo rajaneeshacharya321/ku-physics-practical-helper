@@ -2,14 +2,14 @@
  * Curve smoothing for the live graphs of practicals 1, 4 and 7 (window.CurveSmooth).
  * Display only: it takes screen points and returns an SVG path. Readings, plotted points and results are never touched.
  *   off    - straight lines between the points
- *   smooth - monotone cubic through every point (no overshoot, no invented bumps)
- *   extra  - best smooth curve that stays within MAX_PX of every point
+ *   smooth - penalised trend fit; optional monotone constraint for cooling curves
+ *   the plotted dots remain the original readings
  * Add the buttons with CurveSmooth.controls(elementBeforeWhichToInsert, redrawFunction).
  */
 (function () {
   'use strict';
   var KEY = 'kuph-graph-view', MODES = [['data', 'Data graph'], ['smooth', 'Smooth graph']];
-  var MAX_PX = 3, mode = 'data';   // 3 px is less than a plotted dot's radius, so the smooth line still touches every dot
+  var MAX_PX = 3, mode = 'data';   // default tolerance for non-cooling graphs
   try { var saved = localStorage.getItem(KEY); if (/^(data|smooth)$/.test(saved)) mode = saved; } catch (e) {}
 
   function solve(A, b) {
@@ -44,15 +44,30 @@
     return solve(A, y.slice());
   }
 
-  function auto(x, y) {
+  function auto(x, y, tolerance) {
     if (x.length < 4) return y;
     var lo = -12, hi = 0, best = y, k;
     for (k = 0; k < 30; k++) {
       var mid = (lo + hi) / 2, z = penalised(x, y, Math.pow(10, mid));
       var dev = Math.max.apply(null, z.map(function (v, i) { return Math.abs(v - y[i]); }));
-      if (dev <= MAX_PX) { best = z; lo = mid; } else hi = mid;
+      if (dev <= (tolerance || MAX_PX)) { best = z; lo = mid; } else hi = mid;
     }
     return best;
+  }
+
+  // Pool-adjacent-violators fit: cooling should not rise as time increases.
+  function nonDecreasing(y) {
+    var blocks = [], i;
+    for (i = 0; i < y.length; i++) {
+      blocks.push({ start: i, end: i, weight: 1, mean: y[i] });
+      while (blocks.length > 1 && blocks[blocks.length - 2].mean > blocks[blocks.length - 1].mean) {
+        var b = blocks.pop(), a = blocks.pop(), w = a.weight + b.weight;
+        blocks.push({ start: a.start, end: b.end, weight: w, mean: (a.mean * a.weight + b.mean * b.weight) / w });
+      }
+    }
+    var out = new Array(y.length);
+    blocks.forEach(function (b) { for (var j = b.start; j <= b.end; j++) out[j] = b.mean; });
+    return out;
   }
 
   // Fritsch-Carlson monotone cubic, sampled
@@ -77,7 +92,7 @@
     return out;
   }
 
-  function points(P) {
+  function points(P, opts) {
     var q = P.slice().sort(function (a, b) { return a[0] - b[0]; });
     if (mode === 'data' || q.length < 3) return q;
     var x = [], y = [], c = [];
@@ -87,16 +102,18 @@
       else { x.push(p[0]); y.push(p[1]); c.push(1); }
     });
     if (x.length < 3) return q;
-    return sample(x, auto(x, y));
+    var fitted = auto(x, y, opts && opts.maxPx);
+    if (opts && opts.monotone) fitted = nonDecreasing(fitted);
+    return sample(x, fitted);
   }
 
-  function path(P) {
-    return points(P).map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+  function path(P, opts) {
+    return points(P, opts).map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
   }
 
   // x where the drawn curve crosses the horizontal screen line y, or null
-  function xAtY(P, y) {
-    var q = points(P), i;
+  function xAtY(P, y, opts) {
+    var q = points(P, opts), i;
     for (i = 0; i < q.length - 1; i++) {
       var a = q[i], b = q[i + 1];
       if (a[1] !== b[1] && (a[1] - y) * (b[1] - y) <= 0) return a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1]);
@@ -133,7 +150,7 @@
       });
       note.textContent = mode === 'data'
         ? (dataNote || 'Straight lines from each reading to the next, exactly as entered.')
-        : 'A smooth curve that still touches every dot. Your dots, readings and table results do not change.';
+        : (dataNote || 'A smoothed trend line. The original dots, readings and table results do not change.');
     }
     paint();
     before.parentNode.insertBefore(box, before);
