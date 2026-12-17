@@ -1,7 +1,7 @@
 /*
  * Saves entered readings to the database. Each change is queued on the device first,
  * so nothing is lost offline; the queue uploads when the device is online again.
- * The table only allows inserts, so each upload is a new snapshot. payload._device groups them.
+ * Each page visit is one database row, updated as the student edits (save_reading). payload._device groups visits.
  */
 (function () {
   'use strict';
@@ -32,11 +32,16 @@
     var item = read()[0];
     if (busy || !item || !navigator.onLine) { return; }
     busy = true;
-    fetch(api, {
-      method: 'POST', keepalive: true,
-      headers: { apikey: cfg.supabaseKey, Authorization: 'Bearer ' + cfg.supabaseKey,
-        'Content-Type': 'application/json', Prefer: 'return=minimal', 'x-share-token': item.row.share_token },
-      body: JSON.stringify(item.row)
+    var headers = { apikey: cfg.supabaseKey, Authorization: 'Bearer ' + cfg.supabaseKey,
+      'Content-Type': 'application/json', Prefer: 'return=minimal', 'x-share-token': item.row.share_token };
+    fetch(api.replace(/shared_experiments$/, 'rpc/save_reading'), {
+      method: 'POST', keepalive: true, headers: headers,
+      body: JSON.stringify({ p_session: item.sid, p_slug: item.row.experiment_slug, p_payload: item.row.payload })
+    }).then(function (r) {
+      // 404: the database has not been updated yet, so save the old way
+      return r.status === 404
+        ? fetch(api, { method: 'POST', keepalive: true, headers: headers, body: JSON.stringify(item.row) })
+        : r;
     }).then(function (r) {
       busy = false;
       // 409: already saved. 400/413: the database will never accept it, so do not block the queue.
