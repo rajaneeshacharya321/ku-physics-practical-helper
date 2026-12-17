@@ -22,7 +22,8 @@ It also shows the working, not only the answer. Each step lists the formula, the
 - **A sanity check** that says when a result looks wrong.
 - **Full precision inside, rounded for display.**
 - **No account required for calculations.** The pages remain static and calculate in your browser.
-- **Database-backed sharing.** Share links save an immutable snapshot in Supabase and restore readings, graphs and calculations when opened. Legacy links with readings embedded in the URL remain supported.
+- **Works offline.** After one visit online the whole site is saved on the device (`sw.js`).
+- **Share links** carry the readings inside the link, so they also open offline on any device that has visited before.
 
 ## Install
 
@@ -52,7 +53,7 @@ To run your own copy, for example to use it offline:
 
 ## Sharing readings
 
-Use the share button on any practical page to save the current readings to Supabase and copy a permanent link. The link contains a random UUID token, not the readings themselves. Row Level Security allows an anonymous request to read or create only the row associated with the matching token; public clients cannot list all saved experiments, update them, or delete them. Each share creates a new immutable snapshot. Older `#share=` links continue to work without a database.
+Use the share button on any practical page to copy a link with the readings inside it. Nothing is uploaded. Older short `#db=` links still load from Supabase and need internet. When you add a new file to the site, add it to the list in `sw.js`.
 
 The browser uses the project's publishable key from `shared/js/config.js`. This key is designed for public clients; never put a Supabase secret or service-role key in the static site. Database access is controlled by the table's RLS policies.
 

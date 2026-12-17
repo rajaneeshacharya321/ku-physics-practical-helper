@@ -156,15 +156,8 @@
       });
   }
 
-  // Intercept the existing share button without changing the import button or legacy link support.
-  document.addEventListener('click', function (event) {
-    var button = event.target && event.target.closest ? event.target.closest('.share-fab') : null;
-    if (!button || button.classList.contains('imp-fab')) return;
-    event.preventDefault();
-    event.stopPropagation();
-    if (event.stopImmediatePropagation) event.stopImmediatePropagation();
-    saveAndShare();
-  }, true);
+  // New share links carry the readings inside the link (extras.js), so they open offline.
+  // This file only loads older #db= links, which need internet.
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', loadShare);
