@@ -53,7 +53,7 @@ To run your own copy, for example to use it offline:
 
 ## Sharing readings
 
-Use the share button on any practical page to save an immutable snapshot in Supabase and copy a short `#db=` link. Opening that link restores the readings and recalculates the graph and result; an internet connection is needed to load the saved snapshot. Older `#share=` links, which contain the readings in the URL, remain supported and can open offline. Separately, entered readings are autosaved to Supabase without a name (`shared/js/autosave.js`); offline entries queue on the device and upload when connectivity returns. When you add a new file to the site, add it to the list in `sw.js`.
+Use the share button on any practical page to copy a link with the readings inside it (`#share=`). These links open offline on a device that has visited the site. Older short `#db=` links still load from Supabase and need internet. Separately, readings that give a good result are autosaved to Supabase without a name (`shared/js/autosave.js`); example readings are skipped, and offline entries upload later. When you add a new file to the site, add it to the list in `sw.js`.
 
 The browser uses the project's publishable key from `shared/js/config.js`. This key is designed for public clients; never put a Supabase secret or service-role key in the static site. Database access is controlled by the table's RLS policies.
 
