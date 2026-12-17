@@ -84,3 +84,9 @@ This is a study aid. Check the results against your own working and your instruc
 ## License
 
 [MIT](LICENSE), copyright 2026 Rajaneesh Acharya.
+
+## Change log: 2026-12-17
+
+- Phone layout rules added in shared/css/styles.css.
+- PDF: tables fit the page width; practicals 1, 4 and 7 print both Data and Smooth graphs (shared/js/smooth.js).
+- Not yet tested on a phone; not committed.

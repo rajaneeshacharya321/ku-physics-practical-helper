@@ -290,6 +290,25 @@ figure.fig-example svg { max-width: min(400px, 100%) !important; }
 .fig-yours svg { display: block; width: 100%; height: auto; }
 @media print { figure.fig-yours, figure.fig-example { border-width: 1px; } .fig-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 
+/* Phone layout */
+.print-graph { display: none; }
+@media screen and (max-width: 600px) {
+  .page { padding: 8px 8px 112px; }              /* room for the floating buttons */
+  .card { margin: 10px 0; }
+  .jump { margin: 0 -8px 4px; padding: 8px; scrollbar-width: none; }
+  .jump a { padding: 8px 14px; }
+  .dl-bar .btn { width: 100%; }
+  .table-wrap { margin: 0 -6px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  table { min-width: 520px; }
+  th, td { padding: 4px 3px; font-size: .85rem; }
+  input.num { min-width: 64px; padding: 4px 2px; font-size: 16px; }  /* 16px stops iPhone zooming in */
+  .pair table { min-width: 0; }
+  .step { padding: 6px 8px; overflow-x: auto; }
+  .formula { font-size: 1.05em; }
+  figure { padding: 4px; }
+  .to-top, .fab-pdf { right: 8px; padding: 8px 12px; font-size: .85rem; }
+}
+
 /* PDF / print: landscape page, and wide tables fit the page instead of being cut off. */
 @page { size: A4 landscape; margin: 10mm; }
 @media print {
@@ -308,4 +327,11 @@ figure.fig-example svg { max-width: min(400px, 100%) !important; }
   svg { max-width: 100%; height: auto; }
   /* cover page height for a landscape sheet (the portrait value would spill onto a second page) */
   .print-cover { min-height: 170mm; }
+  /* every column shares the page width, so no table can run off the sheet */
+  table, .pair table { table-layout: fixed; }
+  .step, .jump, .gv-scroll, .gv-stage { overflow: visible !important; max-height: none !important; }
+  .gv-stage { width: 100% !important; }
+  /* both graph views are printed (shared/js/smooth.js makes the copies) */
+  .print-graph { display: block; break-inside: avoid; }
+  .print-original { display: none !important; }
 }

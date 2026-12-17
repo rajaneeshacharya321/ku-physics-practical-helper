@@ -121,8 +121,34 @@
     return null;
   }
 
+  // for the PDF: print a copy of every graph in both views, then put the screen back
+  var graphs = [];
+  function removeCopies() {
+    document.querySelectorAll('.print-graph').forEach(function (n) { n.remove(); });
+    document.querySelectorAll('.print-original').forEach(function (n) { n.classList.remove('print-original'); });
+  }
+  window.addEventListener('beforeprint', function () {
+    removeCopies();
+    var chosen = mode;
+    graphs.forEach(function (g) {
+      MODES.forEach(function (md) {
+        mode = md[0]; g.redraw();
+        var box = document.createElement('div'), title = document.createElement('h3'), copy = g.before.cloneNode(true);
+        box.className = 'print-graph';
+        title.textContent = md[1];
+        copy.removeAttribute('id');
+        box.appendChild(title); box.appendChild(copy);
+        g.before.parentNode.insertBefore(box, g.before);
+      });
+      mode = chosen; g.redraw();
+      g.before.classList.add('print-original');
+    });
+  });
+  window.addEventListener('afterprint', removeCopies);
+
   function controls(before, redraw, dataNote) {
     if (!before) return;
+    graphs.push({ before: before, redraw: redraw });
     var box = document.createElement('div');
     box.className = 'no-print curve-modes';
     box.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:0;margin:10px 0;border:1px solid #143f82;border-radius:10px;overflow:hidden';
