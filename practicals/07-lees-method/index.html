@@ -112,6 +112,12 @@
     <p>Steady temperature of the thermometer T<sub>2</sub> (&theta;<sub>2</sub>) = <input class="num" id="inT2" type="number" step="any" inputmode="decimal" style="width:7em;display:inline-block"> &deg;C</p>
     <p class="muted" id="thetaNote"></p>
 
+    <h3>Correction for the exposed top surface</h3>
+    <p class="muted">The disc <em>M</em> cools with its top, bottom and side open, but in the steady state its top is covered by the specimen. So the measured d&theta;/d<em>t</em> is multiplied by (<em>r</em> + 2<em>h</em>) / (2<em>r</em> + 2<em>h</em>). The manual does not include this step, so ask your instructor if unsure.</p>
+    <p><label><input type="checkbox" id="useCorr" checked> Apply the correction</label></p>
+    <p>Density of the metal disc (brass assumed) &nbsp; &rho; = <input class="num" id="inRho" type="number" step="any" inputmode="decimal" value="8.5" style="width:7em;display:inline-block"> gm/cm<sup>3</sup></p>
+    <p>Thickness of the metal disc &nbsp; <em>h</em> = <input class="num" id="inH" type="number" step="any" inputmode="decimal" placeholder="Auto" style="width:7em;display:inline-block"> cm <span class="muted">(leave blank to calculate it from <em>M</em>, <em>r</em> and &rho;)</span></p>
+
     <figure class="fig-example">
       <span class="fig-badge example">Example sketch &middot; not your data</span><br>
       <svg viewBox="0 0 360 260" width="360" role="img" aria-label="Plot of temperature versus time with a tangent at point P and the triangle d-theta, dt">
@@ -347,13 +353,29 @@
     var num = M * s * d;                         // M s d
     var den = Math.PI * r * r * (t1 - t2);       // pi r^2 (theta1 - theta2)
     var K = num / den * rate;                    // eq. 7.1, full precision inside
+    var K0 = K, corrHtml = '';
+    if ($('useCorr').checked) {
+      var h = val('inH'), rho = val('inRho'), auto = !(h !== null && h > 0);
+      if (auto) { h = rho !== null && rho > 0 ? M / (Math.PI * r * r * rho) : null; }
+      if (h === null) {
+        corrHtml = '<p class="muted">Enter the density &rho; or the thickness <em>h</em> to apply the correction.</p>';
+      } else {
+        var f = (r + 2 * h) / (2 * r + 2 * h);
+        K = K0 * f;
+        var p4 = function (v) { return PhysMaths.plain(Number(v.toPrecision(4))); };
+        corrHtml =
+          (auto ? '<div class="step"><p class="formula"><em>h</em> = ' + frac('<em>M</em>', '&pi; <em>r</em><sup>2</sup> &rho;') + ' = ' + frac(M, '&pi; &times; ' + p4(r) + '<sup>2</sup> &times; ' + rho) + '</p><p class="result"><em>h</em> = ' + p4(h) + ' cm (calculated from the mass)</p></div>' : '') +
+          '<div class="step"><p class="formula">Correction factor = ' + frac('<em>r</em> + 2<em>h</em>', '2<em>r</em> + 2<em>h</em>') + ' = ' + frac(p4(r + 2 * h), p4(2 * r + 2 * h)) + '</p><p class="result">Factor = ' + p4(f) + '</p></div>' +
+          '<div class="step"><p class="formula">Corrected <em>K</em> = ' + sci(K0, 3) + ' &times; ' + p4(f) + '</p><p class="result">Corrected <em>K</em> = ' + sci(K, 3) + ' cal cm<sup>-1</sup> s<sup>-1</sup> &deg;C<sup>-1</sup> (CGS)</p></div>';
+      }
+    }
     var html =
       '<div class="step"><p class="formula"><em>M s d</em> = ' + M + ' &times; ' + s + ' &times; ' + d + '</p>' +
       '<p class="result"><em>M s d</em> = ' + PhysMaths.plain(Number(num.toPrecision(6))) + '</p></div>' +
       '<div class="step"><p class="formula">&pi; <em>r</em><sup>2</sup> (&theta;<sub>1</sub> &minus; &theta;<sub>2</sub>) = &pi; &times; ' + PhysMaths.plain(Number(r.toPrecision(6))) + '<sup>2</sup> &times; (' + t1 + ' &minus; ' + t2 + ')</p>' +
       '<p class="result">&pi; <em>r</em><sup>2</sup> (&theta;<sub>1</sub> &minus; &theta;<sub>2</sub>) = ' + PhysMaths.plain(Number(den.toPrecision(6))) + '</p></div>' +
       '<div class="step"><p class="formula"><em>K</em> = ' + frac('<em>M s d</em>', '&pi; <em>r</em><sup>2</sup> (&theta;<sub>1</sub> &minus; &theta;<sub>2</sub>)') + ' &times; ' + frac('d&theta;', 'd<em>t</em>') + ' = ' + frac(PhysMaths.plain(Number(num.toPrecision(6))), PhysMaths.plain(Number(den.toPrecision(6)))) + ' &times; ' + rate + '</p>' +
-      '<p class="result"><em>K</em> = ' + sci(K, 3) + ' cal cm<sup>-1</sup> s<sup>-1</sup> &deg;C<sup>-1</sup> (CGS)</p></div>';
+      '<p class="result"><em>K</em> = ' + sci(K0, 3) + ' cal cm<sup>-1</sup> s<sup>-1</sup> &deg;C<sup>-1</sup> (CGS)' + (K !== K0 ? ', before correction' : '') + '</p></div>' + corrHtml;
     if (K >= 2e-4 && K <= 4e-4) {
       html += '<div class="verdict good">Inside the approximate range printed in the manual (2 to 4 &times; 10<sup>-4</sup> CGS).</div>';
     } else {
@@ -404,7 +426,7 @@
   }
 
   CurveSmooth.controls($('coolPlot'), update, 'A smooth, non-increasing cooling trend. Small fluctuations are suppressed; the blue dots remain your original readings.');
-  var ids = ['inM', 'inS', 'inD', 'ind', 'inT1', 'inT2', 'inRate'], n;
+  var ids = ['inM', 'inS', 'inD', 'ind', 'inT1', 'inT2', 'inRate', 'inRho', 'inH', 'useCorr'], n;
   for (n = 1; n <= NOBS; n++) { ids.push('tt' + n, 'tT' + n); }
   ids.forEach(function (id) { $(id).addEventListener('input', update); });
   update();
@@ -413,6 +435,7 @@
 <script src="../../shared/js/graphview.js?v=20261216c"></script>
 <!-- TEST TOOLS HOOK: delete this line to remove the test bar (or set showTestTools to false in shared/js/config.js) --><script src="../../shared/js/config.js?v=20261216"></script><script src="../../shared/js/testtools.js"></script><script src="testdata.js"></script>
 <script src="../../shared/js/config.js?v=20261216"></script>
-<script src="../../shared/js/extras.js?v=20261216f"></script>
+<script src="../../shared/js/extras.js?v=20261216g"></script>
+<script src="../../shared/js/database-share.js?v=20261217a"></script>
 </body>
 </html>

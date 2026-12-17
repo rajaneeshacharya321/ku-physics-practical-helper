@@ -5,3 +5,4 @@ _sitecheck.js
 _sitecheck.py
 
 .wrangler/
+supabase/.temp/

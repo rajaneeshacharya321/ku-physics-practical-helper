@@ -21,7 +21,8 @@ It also shows the working, not only the answer. Each step lists the formula, the
 - **Error calculation** against the standard value, as a percentage.
 - **A sanity check** that says when a result looks wrong.
 - **Full precision inside, rounded for display.**
-- **Nothing to install and no account.** It is a static site that works in a browser.
+- **No account required for calculations.** The pages remain static and calculate in your browser.
+- **Database-backed sharing.** Share links save an immutable snapshot in Supabase and restore readings, graphs and calculations when opened. Legacy links with readings embedded in the URL remain supported.
 
 ## Install
 
@@ -48,6 +49,14 @@ To run your own copy, for example to use it offline:
 4. Read the calculation. Every step shows the formula, the values substituted into it and the result.
 5. Check the percentage error against the standard value. If the sanity check flags a result, recheck your readings, and repeat the measurement if you still can, before you leave the lab.
 6. Use the steps to write up your practical file in your own words.
+
+## Sharing readings
+
+Use the share button on any practical page to save the current readings to Supabase and copy a permanent link. The link contains a random UUID token, not the readings themselves. Row Level Security allows an anonymous request to read or create only the row associated with the matching token; public clients cannot list all saved experiments, update them, or delete them. Each share creates a new immutable snapshot. Older `#share=` links continue to work without a database.
+
+The browser uses the project's publishable key from `shared/js/config.js`. This key is designed for public clients; never put a Supabase secret or service-role key in the static site. Database access is controlled by the table's RLS policies.
+
+To recreate the database, apply the SQL migration in `supabase/migrations/` to a new Supabase project, then update `supabaseUrl` and `supabaseKey` in `shared/js/config.js`.
 
 ## Practicals
 

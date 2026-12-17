@@ -7,7 +7,10 @@
  *   the bar says on screen that the numbers are examples, not real measurements.
  */
 window.PHYS_CONFIG = {
-  showTestTools: true
+  showTestTools: true,
+  // Supabase publishable key: safe for browser use; row access is restricted by RLS + per-link token.
+  supabaseUrl: 'https://ytuqzeamxyjrsajhwniu.supabase.co',
+  supabaseKey: 'sb_publishable_7NJEGHiswPRprSOy9Dkc1A_qerhEhby'
 };
 
 /*
