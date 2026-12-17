@@ -53,6 +53,19 @@
   var m = location.pathname.match(/\/practicals\/([^\/]+)\//);
   if (!m) { return; }
   var sid = uuid(), last, timer;
+  var example = false, cleared = false;   // example readings must never be recorded
+
+  // record only results the page itself rates as good (every verdict on the page)
+  function goodResult() {
+    var v = document.querySelectorAll('main .verdict');
+    return v.length > 0 && [].every.call(v, function (e) { return e.classList.contains('good'); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.example-bar [data-t]') : null;
+    if (!b) { return; }
+    example = b.getAttribute('data-t') === 'fill';
+    if (!example) { cleared = true; }
+  }, true);
 
   function snapshot() {
     var R = window.KUReadings, out = {};
@@ -70,6 +83,10 @@
     var data = snapshot(), text = JSON.stringify(data);
     if (text === last || text === '{}') { return; }
     last = text;
+    // drop this visit's unsent copy; it is replaced below only if the new data qualifies
+    write(read().filter(function (x) { return x.sid !== sid; }));
+    var fromLink = !cleared && document.querySelector('.share-note');
+    if (example || fromLink || !goodResult()) { return; }
     data._device = device();
     var h = document.querySelector('main h1');
     var q = read().filter(function (x) { return x.sid !== sid; });
@@ -88,7 +105,7 @@
     ['input', 'change', 'click'].forEach(function (t) { document.addEventListener(t, later, true); });
     var main = document.querySelector('main'), p = document.createElement('p');
     p.className = 'muted no-print';
-    p.textContent = 'Readings you enter here are saved to this site\u2019s database, without your name. Offline entries upload when you are back online.';
+    p.textContent = 'Readings that give a good result are saved to this site\u2019s database, without your name. Example readings are not saved. Offline entries upload when you are back online.';
     if (main) { main.appendChild(p); }
   });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { queue(); } });
