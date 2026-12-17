@@ -168,9 +168,7 @@
 })();
 
 /*
- * 5. LEGACY SHARE-LINK SUPPORT: old #share= links still restore their URL-encoded readings.
- *    New share-button clicks are intercepted by shared/js/database-share.js and saved as
- *    immutable Supabase snapshots. The helpers below remain for old links and the import feature.
+ * 5. SHARE LINK (practical pages): the link carries the filled boxes after "#", so it opens offline.
  */
 (function () {
   'use strict';
