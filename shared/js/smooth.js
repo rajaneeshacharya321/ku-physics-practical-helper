@@ -178,6 +178,12 @@
         ? (dataNote || 'Straight lines from each reading to the next, exactly as entered.')
         : (dataNote || 'A smoothed trend line. The original dots, readings and table results do not change.');
     }
+    // hide the dots and squares for a while to see where the curve passes
+    var lab = document.createElement('label');
+    lab.style.cssText = 'grid-column:1/-1;display:block;padding:9px 10px;text-align:center;background:#fff;color:#143f82;font-weight:600;border-top:1px solid #143f82;cursor:pointer';
+    lab.innerHTML = '<input type="checkbox" checked> Show points';
+    lab.firstChild.addEventListener('change', function () { before.classList.toggle('hide-points', !this.checked); });
+    box.appendChild(lab);
     paint();
     before.parentNode.insertBefore(box, before);
   }

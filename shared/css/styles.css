@@ -335,3 +335,6 @@ figure.fig-example svg { max-width: min(400px, 100%) !important; }
   .print-graph { display: block; break-inside: avoid; }
   .print-original { display: none !important; }
 }
+
+/* 'Show points' unticked: hide reading markers, keep the curve and the red tangent point */
+.hide-points circle:not([fill="#c0392b"]), .hide-points rect[width="9"], .hide-points rect[width="12"], .hide-points path[stroke="#fff"] { display: none; }
