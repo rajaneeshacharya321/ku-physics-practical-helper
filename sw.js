@@ -74,7 +74,7 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) { return; }
   var k = key(req.url);
-  var net = fetch(req).then(function (r) {
+  var net = fetch(req, req.mode === 'navigate' ? {} : { cache: 'no-cache' }).then(function (r) {
     if (r.ok) { e.waitUntil(save(k, r.clone())); }
     return r;
   });
